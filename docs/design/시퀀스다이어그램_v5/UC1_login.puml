@@ -1,0 +1,48 @@
+@startuml UC1_login
+title UC1 · 로그인한다
+hide footbox
+skinparam style strictuml
+skinparam shadowing false
+
+actor "사용자" as U
+participant ":로그인 화면" as LoginView <<boundary>>
+participant ":메인 화면" as MainView <<boundary>>
+participant ":로그인 제어" as LoginCtl <<control>>
+participant ":계정" as Account <<entity>>
+participant ":로그인 세션" as Session <<entity>>
+
+U -> LoginView ++ : 로그인 화면을 연다()
+
+alt 자동 로그인 선택 (대안 1)
+  U -> LoginView : 자동 로그인을 선택한다()
+  LoginView -> LoginCtl ++ : 자동 로그인한다()
+  LoginCtl -> Session ++ : 세션 = 저장된 세션을 조회한다()
+  Session --> LoginCtl -- : 세션
+  LoginCtl -> MainView ++ : 표시한다()
+  deactivate MainView
+  deactivate LoginCtl
+else 아이디·비밀번호 입력 (정상 1~2)
+  U -> LoginView : 입력한다(아이디, 비밀번호)
+  U -> LoginView : 로그인 버튼을 누른다()
+  LoginView -> LoginCtl ++ : 로그인한다(아이디, 비밀번호)
+  LoginCtl -> LoginCtl : 필수 입력을 확인한다()
+
+  alt 아이디 또는 비밀번호 미입력 (예외 2)
+    LoginCtl -> LoginView : 오류를 표시한다("필수 항목을 입력하세요")
+  else 입력됨
+    LoginCtl -> Account ++ : 일치 = 대조한다(아이디, 비밀번호)
+    Account --> LoginCtl -- : 일치 여부
+
+    alt 일치 (정상 3~5)
+      LoginCtl -> Session ++ : 생성한다(계정)
+      deactivate Session
+      LoginCtl -> MainView ++ : 표시한다()
+      deactivate MainView
+    else 불일치 (예외 1)
+      LoginCtl -> LoginView : 오류를 표시한다("아이디 또는 비밀번호가 올바르지 않습니다")
+    end
+  end
+  deactivate LoginCtl
+end
+deactivate LoginView
+@enduml

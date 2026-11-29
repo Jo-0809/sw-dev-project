@@ -1,0 +1,76 @@
+@startuml UC4_1_collect
+title UC4 (1/2) · 공지를 수집한다
+hide footbox
+skinparam style strictuml
+skinparam shadowing false
+
+participant ":수집 스케줄러" as Scheduler <<control>>
+participant ":수집 제어" as CollectCtl <<control>>
+participant ":응답 해석기" as Parser <<control>>
+participant ":조건 추출 제어" as ExtractCtl <<control>>
+participant ":관심 출처" as Subscription <<entity>>
+participant ":출처" as Source <<entity>>
+participant ":공지" as Notice <<entity>>
+participant ":수집 실패 기록" as Failure <<entity>>
+participant ":홈페이지 연결" as Web <<boundary>>
+actor "학교 홈페이지 및\n외부 기관 홈페이지" as Homepage
+
+note over Scheduler : 시간이 시작하므로\n액터 대신 스케줄러에서 시작
+
+Scheduler -> CollectCtl ++ : 수집을 시작한다()
+CollectCtl -> Subscription ++ : 출처 목록 = 등록된 출처를 조회한다()
+Subscription --> CollectCtl -- : 출처 목록
+
+loop 등록된 출처마다
+  CollectCtl -> Source ++ : 제공 여부 = RSS 제공 여부를 확인한다(출처)
+  Source --> CollectCtl -- : RSS 제공 여부
+
+  alt RSS 제공 (정상 2~3)
+    CollectCtl -> Web ++ : 응답 = RSS 피드를 요청한다(출처)
+    Web -> Homepage ++ : RSS 피드를 제공한다(게시판)
+    Homepage --> Web -- : RSS 피드
+    Web --> CollectCtl -- : 응답
+  else RSS 미제공 (대안 1)
+    CollectCtl -> Web ++ : 응답 = 목록 페이지를 요청한다(출처)
+    Web -> Homepage ++ : 목록 페이지를 제공한다(게시판)
+    Homepage --> Web -- : 목록 HTML
+    Web --> CollectCtl -- : 응답
+  end
+
+  alt 응답 없음 (예외 1): 기록 후 다음 출처로
+    CollectCtl -> Failure ++ : 기록한다(출처, 사유)
+    deactivate Failure
+  else 응답 있음
+    CollectCtl -> Parser ++ : 번호 목록 = 게시물 번호를 추출한다(응답)
+    Parser --> CollectCtl -- : 번호 목록
+    CollectCtl -> Notice ++ : 저장된 번호 = 조회한다(출처)
+    Notice --> CollectCtl -- : 저장된 번호
+    CollectCtl -> CollectCtl : 신규 번호 = 신규만 선별한다(번호 목록, 저장된 번호)
+
+    alt 신규 공지 없음 (대안 2): 다음 수집 주기까지 대기
+      CollectCtl -> CollectCtl : 이 출처의 수집을 종료한다()
+    else 신규 공지 있음 (정상 4)
+      loop 신규 공지마다 (상세 페이지 응답이 없으면 예외 1과 같이 처리)
+        CollectCtl -> Web ++ : 상세 = 상세 페이지를 요청한다(번호)
+        Web -> Homepage ++ : 상세 페이지를 제공한다(번호)
+        Homepage --> Web -- : 상세 HTML
+        Web --> CollectCtl -- : 상세 HTML
+        CollectCtl -> Parser ++ : 있음 = 게시글 영역을 확인한다(상세 HTML)
+        Parser --> CollectCtl -- : 게시글 영역 여부
+
+        alt 게시글 영역 없음 (예외 3, HTTP 200 포함): 기록 후 다음 공지로
+          CollectCtl -> Failure ++ : 기록한다(출처, 번호, 사유)
+          deactivate Failure
+        else 게시글 영역 있음
+          CollectCtl -> Parser ++ : 공지 = 상세를 해석한다(상세 HTML)
+          Parser --> CollectCtl -- : 제목, 등록일, 본문, 첨부 링크
+          CollectCtl -> ExtractCtl ++ : 추출한다(공지)
+          ref over ExtractCtl, Notice : 조건을 추출한다(공지) → UC4 (2/2)
+          deactivate ExtractCtl
+        end
+      end
+    end
+  end
+end
+deactivate CollectCtl
+@enduml

@@ -1,0 +1,45 @@
+@startuml UC4_2_extract
+title UC4 (2/2) · 참여 조건을 추출한다
+hide footbox
+skinparam style strictuml
+skinparam shadowing false
+
+participant ":조건 추출 제어" as ExtractCtl <<control>>
+participant ":근거 대조기" as Verifier <<control>>
+participant ":공지" as Notice <<entity>>
+participant ":참여 조건" as Condition <<entity>>
+participant ":LLM API 연결" as LLMClient <<boundary>>
+actor "LLM API" as LLM
+
+group sd 조건을 추출한다(공지)
+[-> ExtractCtl : 추출한다(공지)
+activate ExtractCtl
+note right of ExtractCtl : UC4 (1/2)의 :수집 제어가 호출
+
+loop 성공하거나 3회 실패할 때까지 (정상 5~6, 예외 2)
+  ExtractCtl -> LLMClient ++ : 응답 = 조건을 추출한다(본문)
+  LLMClient -> LLM ++ : 조건을 추출한다(본문)
+  LLM --> LLMClient -- : 값과 근거 문장
+  LLMClient --> ExtractCtl -- : 응답
+end
+
+alt 3회 모두 실패 (예외 2)
+  ExtractCtl -> Notice ++ : 저장한다(공지, 상태 = 확인 필요)
+  deactivate Notice
+else 모집 공고 아님 (대안 3)
+  ExtractCtl -> Notice ++ : 저장한다(공지, 상태 = 모집 공고 아님)
+  deactivate Notice
+else 참여 조건을 찾지 못함 (대안 3)
+  ExtractCtl -> Notice ++ : 저장한다(공지, 상태 = 확인 필요)
+  deactivate Notice
+else 추출 성공 (정상 7): 원문에 없는 값이 있으면 상태 = 확인 필요
+  ExtractCtl -> Verifier ++ : 검증 결과 = 근거 문장을 대조한다(응답, 본문)
+  Verifier --> ExtractCtl -- : 검증 결과
+  ExtractCtl -> Notice ++ : 저장한다(공지, 마감일, 상태)
+  deactivate Notice
+  ExtractCtl -> Condition ++ : 저장한다(통과한 조건 항목, 값, 근거 문장)
+  deactivate Condition
+end
+deactivate ExtractCtl
+end
+@enduml

@@ -1,0 +1,45 @@
+@startuml UC2_profile
+title UC2 · 프로필 정보를 입력한다
+hide footbox
+skinparam style strictuml
+skinparam shadowing false
+
+actor "사용자" as U
+participant ":프로필 입력 화면" as ProfileView <<boundary>>
+participant ":메인 화면" as MainView <<boundary>>
+participant ":프로필 제어" as ProfileCtl <<control>>
+participant ":학적 프로필" as Profile <<entity>>
+
+U -> ProfileView ++ : 프로필 설정 메뉴를 선택한다()
+ProfileView -> ProfileCtl ++ : 기존 값 = 프로필을 불러온다(계정)
+ProfileCtl -> Profile ++ : 프로필 = 조회한다(계정)
+Profile --> ProfileCtl -- : 프로필
+ProfileCtl --> ProfileView -- : 기존 값
+ProfileView -> ProfileView : 입력 화면을 표시한다()
+
+opt 저장된 프로필 있음 (대안 1)
+  ProfileView -> ProfileView : 입력란을 채운다(기존 값)
+end
+
+U -> ProfileView : 입력한다(소속 대학, 학과, 학년, 재학 상태)
+
+alt 저장 (정상 4)
+  U -> ProfileView : 저장 버튼을 누른다()
+  ProfileView -> ProfileCtl ++ : 저장한다(입력값)
+  ProfileCtl -> ProfileCtl : 필수 항목을 검사한다(입력값)
+
+  alt 필수 항목 모두 있음 (정상 5~7)
+    ProfileCtl -> Profile ++ : 저장한다(소속 대학, 학과, 학년, 재학 상태)
+    deactivate Profile
+    ProfileCtl -> ProfileView : 완료 메시지를 표시한다()
+  else 학과 또는 학년 누락 (예외 1)
+    ProfileCtl -> ProfileView : 누락 항목과 메시지를 표시한다(누락 항목)
+  end
+  deactivate ProfileCtl
+else 취소 (대안 2): 변경 사항은 저장하지 않는다
+  U -> ProfileView : 취소 버튼을 누른다()
+  ProfileView -> MainView ++ : 표시한다()
+  deactivate MainView
+end
+deactivate ProfileView
+@enduml
