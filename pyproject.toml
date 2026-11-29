@@ -1,7 +1,7 @@
 # 코드 검사·정리 설정 (ruff). 실행: ruff format . && ruff check .
 [project]
 name = "notchilppeon"
-version = "4.2"
+version = "4.3"
 requires-python = ">=3.11"
 
 [tool.ruff]

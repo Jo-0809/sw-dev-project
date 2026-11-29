@@ -4,8 +4,8 @@
   열람 상태   {마감 전 열람, 마감 뒤 열람, 안 열람}
   마감        {기준 시각 전(집계), 기준 시각 뒤(마감 전, 참고), 마감일 없음(제외)}
   판정        {지원 가능, 확인 필요, 지원 불가(제외)}
-              확인 필요는 설정 UNREAD_INCLUDE_CHECK 에 따라: 0(기본, 중간발표·백로그 #14) 목표 지표에서 빼고 참고 값에만,
-              1(README 1장) 목표 지표 분모에 넣음
+              확인 필요는 설정 UNREAD_INCLUDE_CHECK 에 따라: 0(기본, 중간발표·백로그 #14·README 1장) 목표 지표에서 빼고 참고 값에만,
+              1 목표 지표 분모에 넣음
   목표 경계   미열람 비율 20% 이하 → 달성 (20.0%는 달성, 40.0%는 미달성)
 오늘은 2026-11-16 (tests/conftest.py DEMO_TODAY).
 """
@@ -90,7 +90,7 @@ def test_goal_boundary(world, unread_pairs, achieved):
 
 
 def test_include_check_setting(world, monkeypatch):
-    """UT-U-10 UNREAD_INCLUDE_CHECK=1 (README 1장): 확인 필요도 목표 지표 분모에, '지원 가능만'은 참고 값으로."""
+    """UT-U-10 UNREAD_INCLUDE_CHECK=1: 확인 필요도 목표 지표 분모에, '지원 가능만'은 참고 값으로."""
     from app import config
 
     monkeypatch.setattr(config, "UNREAD_INCLUDE_CHECK", True)
