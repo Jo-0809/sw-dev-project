@@ -35,7 +35,7 @@ def _cutoff(base):
     return datetime.combine(base, time(23, 59, 59))
 
 
-def _ratio(unread, total):
+def _ratio(unread, total):  # 미열람 비율을 계산한다() : 비율
     return None if total == 0 else unread / total
 
 
@@ -51,7 +51,7 @@ def _summary(pairs):
         "unread": unread,
         "late": late,
         "ratio": ratio,
-        "achieved": None if ratio is None else ratio <= config.UNREAD_GOAL,
+        "achieved": None if ratio is None else ratio <= config.UNREAD_GOAL,  # 목표와 비교한다(비율, 목표 비율)
     }
 
 
@@ -75,7 +75,7 @@ def aggregate(base=None):  # 미열람 비율을 집계한다(기준일)
                 continue
             at = seen.get(nid)
             viewed_at = datetime.fromisoformat(at) if at else None
-            pair = {
+            pair = {  # 분류한다(공지, 마감일, 열람 시각, 기준 시각)
                 "notice_id": nid,
                 "verdict": j["verdict"],
                 "in_time": viewed_at is not None and viewed_at <= due,
