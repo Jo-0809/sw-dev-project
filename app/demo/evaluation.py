@@ -173,7 +173,11 @@ def run_method(method, mode="auto", progress=None):
         rec_ok = bool(resp.get("is_recruitment", True)) == bool(lab["is_recruitment"])
         dl_pred = (resp.get("deadline") or "")[:10] or None
         lconds = lab["conditions"] if lab["is_recruitment"] else []
-        pconds = preds if resp.get("is_recruitment", True) else []
+        recruit = resp.get("is_recruitment", True)
+        pconds = preds if recruit else []
+        # 근거 통과·지어냄도 pconds 와 같은 범위로 센다. 모집 공고 아님으로 판별한 공지의 조건은 저장하지 않으므로
+        # 분모(pred_conds)에서 빠지는데, 분자에만 남으면 근거 통과율이 100%를 넘는다 (2026-11-29 Gemini 측정에서 110%).
+        pchecked = checked if recruit else []
         matched, used = _match(lconds, pconds)
         row.update(
             excluded=False,
@@ -190,8 +194,8 @@ def run_method(method, mode="auto", progress=None):
             pred_conds=len(pconds),
             matched=matched,
             pred_matched=used,
-            verified=sum(checked),
-            fabricated=len(checked) - sum(checked),
+            verified=sum(pchecked),
+            fabricated=len(pchecked) - sum(pchecked),
             verdict=verdict,
             verdict_ok=verdict == lab.get("expected_verdict"),
             mismatch=mismatch_kind(verdict, lab.get("expected_verdict")),

@@ -356,10 +356,13 @@ def test_verifier_accepts_title_evidence():
     )
 
 
-def test_prompt_v3_title_and_academic_rule():
-    """PROMPT_VERSION v3: 제목도 근거, 학사 절차 신청은 모집 공고 아님 (팀 결정 2026-11-21)."""
+def test_prompt_title_academic_and_split_rules():
+    """프롬프트 규칙. v3: 제목도 근거, 학사 절차 신청은 모집 공고 아님 (팀 결정 2026-11-21).
+    v4: 한 문장에 이어진 조건은 줄을 나눈다 (정답 라벨의 '조건 하나당 한 줄'과 맞춤, 2026-11-29)."""
     from app.pd.external import llm_client
 
-    assert llm_client.PROMPT_VERSION == "v3"
+    assert llm_client.PROMPT_VERSION == "v4"
     assert "제목과 본문만 보고" in llm_client.PROMPT and "성적포기" in llm_client.PROMPT
     assert "본문만 보고" not in llm_client.PROMPT.replace("제목과 본문만 보고", "")
+    assert "조건 하나당 한 줄" in llm_client.PROMPT and "줄을 나누고" in llm_client.PROMPT
+    llm_client.PROMPT.format(title="t", body="b")  # 중괄호가 섞여 형식이 깨지지 않았는지
