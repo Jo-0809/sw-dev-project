@@ -34,9 +34,9 @@ WEB_RECORD_DIR = Path(os.environ.get("WEB_RECORD_DIR", BASE_DIR / "recordings" /
 # ---- LLM API 연결 ----
 LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "gemini").strip().lower()  # gemini / anthropic
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.environ.get(
-    "GEMINI_MODEL", "gemini-3.8-flash"
-)  # 폐기 일정 페이지: 새 프로젝트는 3.8 Flash 권장 (2026-11-14 확인)
+# 3.8 Flash(공식 페이지 권장)는 2026-11-29 무료 계정에서 짧은 질문에도 90초 넘게 응답하지 않았다.
+# 3.6 Flash는 응답이 빠르고, 'gemini-3.5-flash'로 요청해도 실제로 답하는 모델(modelVersion)이 3.6 Flash였다.
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.6-flash")
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "").strip()
 ANTHROPIC_MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-haiku-5-5")  # 모델 이름 확인 필요
 # auto   : 녹화된 응답이 있으면 그것을 쓰고(호출 안 함), 없으면 API 호출 후 녹화
