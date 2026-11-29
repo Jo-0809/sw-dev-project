@@ -1,0 +1,14 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "prompt_version": "v4",
+ "recorded_at": "2026-11-29 16:39:14",
+ "latency_ms": 54547,
+ "title": "구)경남과기대 2026학년도 2학기 성적포기 및 동일교과목 성적취소 신청안내",
+ "response": {
+  "is_recruitment": false,
+  "conditions": [],
+  "deadline": null,
+  "deadline_evidence": null
+ }
+}
