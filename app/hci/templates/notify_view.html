@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% set nav = 'notify' %}
+{% block title %}알림 설정{% endblock %}
+{% block content %}
+<h1>알림 설정</h1>
+<p class="basis">마감 3일 이내이면서 아직 열지 않은 지원 가능 공고를 디스코드로 알려 드려요. 한 공고는 한 번만 보내요.</p>
+
+{% if ch %}
+<section class="card">
+  <h2>알림 받을 곳</h2>
+  <div class="channel-now">
+    <div><b>디스코드</b> <span class="mono">{{ ch.masked }}</span></div>
+    <div class="actions" style="margin:0">
+      <form method="post" action="/notify/test" data-spin><button class="btn" type="submit" data-wait="보내는 중…">테스트 메시지 보내기</button></form>
+      <form method="post" action="/notify/remove" onsubmit="return confirm('알림 채널을 해제할까요? 해제하면 알림을 보내지 않아요.')"><button class="btn ghost">해제</button></form>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="card form-card">
+  <h2>{{ '주소 바꾸기' if ch else '디스코드 웹훅 주소 등록' }}</h2>
+  {% if error == 'empty' %}<div class="alert">웹훅 주소를 입력하세요</div>
+  {% elif error == 'invalid' %}<div class="alert">디스코드 웹훅 주소가 아니에요 (https://discord.com/api/webhooks/… 형식)</div>{% endif %}
+  <form method="post" action="/notify/channel" class="addr" novalidate>
+    <label>웹훅 주소
+      <input name="address" id="addr" value="{{ address_value or '' }}" placeholder="https://discord.com/api/webhooks/…" autocomplete="off" class="{{ 'err' if error }}">
+    </label>
+    <button class="btn primary">저장</button>
+  </form>
+  <p class="hint">디스코드에서 알림 받을 채널의 <b>채널 편집 → 연동 → 웹후크 → 새 웹후크 → 웹후크 URL 복사</b>로 만든 주소예요.
+    주소를 아는 사람은 그 채널에 글을 쓸 수 있으니 다른 곳에 올리지 마세요.</p>
+  {% for p in panel_top %}{{ p }}{% endfor %}
+</section>
+
+<section class="card">
+  <h2>최근 알림</h2>
+  {% if history %}
+  <table class="tbl small">
+    <tr><th>시각</th><th>공고</th><th>결과</th><th>재시도</th></tr>
+    {% for h in history %}
+    <tr><td>{{ h.sent_at.replace('T', ' ') }}</td><td>{% if h.title %}<a href="/notices/{{ h.notice_id }}">{{ h.title }}</a>{% else %}(지워진 공고){% endif %}</td>
+      <td class="{{ 'ok-text' if h.result == '성공' else 'no-text' }}">{{ h.result }}</td><td>{{ h.retry }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="empty">아직 보낸 알림이 없어요.</p>{% endif %}
+</section>
+
+{% for p in panel_bottom %}{{ p }}{% endfor %}
+{% endblock %}
+{% block toast %}
+{% if msg == 'saved' %}<div class="toast">알림 채널을 저장했어요. 테스트 메시지로 연결을 확인해 보세요.</div>
+{% elif msg == 'test_ok' %}<div class="toast">테스트 메시지를 보냈어요. 디스코드 채널을 확인하세요.</div>
+{% elif msg == 'test_fail' %}<div class="toast">테스트 메시지를 보내지 못했어요. 주소를 다시 확인하세요.</div>
+{% elif msg == 'removed' %}<div class="toast">알림 채널을 해제했어요.</div>
+{% elif msg == 'notifying' %}<div class="toast">알림 발송을 시작했어요. 잠시 뒤 결과가 아래에 나와요.</div>{% endif %}
+{% endblock %}

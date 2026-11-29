@@ -53,6 +53,12 @@ COLLECT_INTERVAL_MIN = int(os.environ.get("COLLECT_INTERVAL_MIN", "30"))  # 수�
 SCHEDULER_ENABLED = os.environ.get("SCHEDULER_ENABLED", "1") == "1"
 HTTP_TIMEOUT = float(os.environ.get("HTTP_TIMEOUT", "10"))
 
+# ---- 알림 (UC6, SPRINT 3) ----
+NOTIFY_INTERVAL_MIN = int(os.environ.get("NOTIFY_INTERVAL_MIN", "30"))  # 알림 스케줄러: 발송 주기 (분)
+NOTIFY_DAYS = 3  # 알림 제어: 마감 며칠 이내를 임박으로 보나 (UC6 정상 3)
+NOTIFY_MAX_RETRY = 3  # 알림 제어: 최대 재시도 횟수 = 3 (UC6 예외 1)
+NOTIFY_RETRY_DELAY_SEC = float(os.environ.get("NOTIFY_RETRY_DELAY_SEC", "1"))  # 재시도 사이 대기 (1초, 2초, 4초…)
+
 # ---- 운영자 (UC7 미열람 비율 확인, SPRINT 3) ----
 # 쉼표로 아이디를 적는다. 시연 모드에서는 시연 계정도 운영자다.
 ADMIN_IDS = {x.strip() for x in os.environ.get("ADMIN_IDS", "").split(",") if x.strip()}

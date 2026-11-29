@@ -184,6 +184,11 @@ details.not-recruit ul.plain li { padding: 6px 0; border-top: 1px solid var(--li
 .stat.main.no { border: 2px dashed var(--ink); }
 .verdict-line { font-weight: 700; font-size: 16px; }
 
+/* SPRINT 3 — 알림 설정 (UC6) */
+.channel-now { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.mono { font-family: ui-monospace, Consolas, monospace; font-size: 13px; word-break: break-all; }
+.ok-text { color: var(--ok); font-weight: 700; }
+.no-text { color: #b42318; font-weight: 700; }
 @media (max-width: 760px) {
   .stat-grid { grid-template-columns: 1fr; }
 }

@@ -18,7 +18,7 @@ router = APIRouter()
 def unread_page(request: Request, base: str = ""):
     aid = common.current_account(request)
     if not aid:
-        return common.login_redirect()
+        return common.login_redirect("/stats")
     if not common.is_admin(aid):
         return HTMLResponse("운영자만 볼 수 있는 화면입니다.", status_code=403)
     try:

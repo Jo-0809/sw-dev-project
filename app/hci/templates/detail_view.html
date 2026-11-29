@@ -5,8 +5,9 @@
 {% set extract_fail = n.status == '확인 필요' %}
 {% block title %}{{ n.title }}{% endblock %}
 {% block content %}
-<p class="crumb"><a href="/notices">공고</a> ›
-  {% if back == 'all' %}<a href="/notices?view=all">전체 보기</a> › {% endif %}공고 상세</p>
+<p class="crumb">{% if back == 'alert' %}알림 ›
+  {% else %}<a href="/notices">공고</a> ›
+  {% if back == 'all' %}<a href="/notices?view=all">전체 보기</a> › {% endif %}{% endif %}공고 상세</p>
 <h1 class="detail-title">{{ n.title }}</h1>
 <p class="sub">{{ n.source_name }} · 등록일 {{ n.posted_at or '-' }} · 게시물 번호 {{ n.ntt_sn }}</p>
 

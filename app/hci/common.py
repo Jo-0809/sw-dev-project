@@ -5,6 +5,7 @@ app/main.py 가 register_* 로 넣는다. 그래서 HCI 계층은 app.demo 를 �
 """
 
 from pathlib import Path
+from urllib.parse import quote
 
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
@@ -57,8 +58,16 @@ def current_account(request):
     return login_ctl.auto_login(request.cookies.get(COOKIE))
 
 
-def login_redirect():
+def login_redirect(next_url=None):
+    """로그인 화면으로. next_url 을 주면 로그인한 뒤 그 화면으로 돌아온다 (알림 링크 → 1-1 → 5-3, UI 6-1)."""
+    if next_url and safe_next(next_url):
+        return RedirectResponse(f"/login?next={quote(next_url, safe='/')}", status_code=303)
     return RedirectResponse("/login", status_code=303)
+
+
+def safe_next(url):
+    """이 사이트 안의 주소만 받는다 (다른 사이트로 보내는 주소는 버림)."""
+    return bool(url) and url.startswith("/") and not url.startswith("//") and "\\" not in url
 
 
 def is_admin(account_id):

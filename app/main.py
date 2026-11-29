@@ -20,12 +20,14 @@ from .hci import (
     list_view,
     login_view,
     main_view,
+    notify_view,
     profile_view,
     source_view,
     unread_view,
 )
 from .pd.collect.collect_scheduler import scheduler
 from .pd.external import llm_client, web
+from .pd.notify.notify_scheduler import notify_scheduler
 from .pd.source import presets
 from .pd.user import account
 
@@ -50,7 +52,9 @@ def seed():
 async def lifespan(app):
     seed()
     scheduler.start()
+    notify_scheduler.start()
     yield
+    notify_scheduler.stop()
     scheduler.stop()
 
 
@@ -80,6 +84,7 @@ for view in (
     source_view,
     list_view,
     detail_view,
+    notify_view,
     unread_view,
 ):
     app.include_router(view.router)

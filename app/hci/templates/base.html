@@ -13,6 +13,7 @@
   <nav>
     <a href="/notices" class="{{ 'on' if nav == 'notices' }}">공고</a>
     <a href="/sources" class="{{ 'on' if nav == 'sources' }}">관심 출처</a>
+    <a href="/notify" class="{{ 'on' if nav == 'notify' }}">알림</a>
     <a href="/profile" class="{{ 'on' if nav == 'profile' }}">내 정보</a>
     {% if is_admin %}<a href="/stats" class="{{ 'on' if nav == 'stats' }}">미열람 비율</a>{% endif %}
     {% for key, href, label in nav_extra %}<a href="{{ href }}" class="{{ 'on' if nav == key }}">{{ label }}</a>{% endfor %}

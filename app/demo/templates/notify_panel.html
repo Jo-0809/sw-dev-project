@@ -1,0 +1,23 @@
+{# 시연 패널 (app/demo/demo_routes.py 가 알림 설정 화면 아래쪽에 넣는다). 운영(DEMO_MODE=0)에서는 없다. #}
+<section class="card demo-panel">
+  <h2>알림 발송 <span class="sub">(시연 패널)</span></h2>
+  <p>알림 스케줄러가 {{ interval }}분마다 채널이 있는 계정에 보내요.
+    {% if next_run %}다음 자동 발송 {{ next_run }}.{% endif %}
+    {% if last_run.at %} 마지막 발송 {{ last_run.at }}.{% endif %}</p>
+  <div class="actions left">
+    <form method="post" action="/notify/now"><button class="btn primary" {{ 'disabled' if running }}>
+      {% if running %}<span class="spin"></span>보내는 중…{% else %}지금 알림 보내기{% endif %}</button></form>
+    <a class="btn" href="/mock/discord" target="_blank">모의 디스코드 열기</a>
+  </div>
+  {% if last_run.result %}
+  <table class="tbl small">
+    <tr><th>계정</th><th>보낸 공고</th><th>결과</th><th>재시도</th><th>비고</th></tr>
+    {% for r in last_run.result %}
+    <tr><td>{{ r.login_id }}</td><td>{{ r.selected|join(', ') if r.selected else '-' }}</td>
+      <td>{% if r.ok is none %}-{% elif r.ok %}<span class="ok-text">성공</span>{% else %}<span class="no-text">실패</span>{% endif %}</td>
+      <td>{{ r.retry if r.ok is not none else '-' }}</td><td>{{ r.error or r.note }}</td></tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+</section>
+{% if running or msg == 'notifying' %}<script>setTimeout(() => location.href = '/notify', 2500);</script>{% endif %}
