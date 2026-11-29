@@ -189,7 +189,7 @@ table.cal .day { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cal-item.hot { background: var(--ink); color: #fff; border-color: var(--ink); }
 .cal-item.past { border-style: dashed; border-color: var(--no); background: #fff; color: var(--no); }
-.unread-dot { color: #b42318; font-size: 10px; vertical-align: middle; }
+.unread-dot { color: #b42318; font-size: 10px; vertical-align: middle; margin-right: 3px; }
 .cal-item.hot .unread-dot { color: #ffb4ab; }
 
 /* SPRINT 3 — 미열람 비율 (US-11) */
