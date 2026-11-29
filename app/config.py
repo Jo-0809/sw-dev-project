@@ -52,6 +52,19 @@ LOGIN_DAYS = 1  # 자동 로그인을 고르지 않았을 때
 COLLECT_INTERVAL_MIN = int(os.environ.get("COLLECT_INTERVAL_MIN", "30"))  # 수집 스케줄러: 수집 주기
 SCHEDULER_ENABLED = os.environ.get("SCHEDULER_ENABLED", "1") == "1"
 HTTP_TIMEOUT = float(os.environ.get("HTTP_TIMEOUT", "10"))
+
+# ---- 알림 (UC6, SPRINT 3) ----
+NOTIFY_INTERVAL_MIN = int(os.environ.get("NOTIFY_INTERVAL_MIN", "30"))  # 알림 스케줄러: 발송 주기 (분)
+NOTIFY_DAYS = 3  # 알림 제어: 마감 며칠 이내를 임박으로 보나 (UC6 정상 3)
+NOTIFY_MAX_RETRY = 3  # 알림 제어: 최대 재시도 횟수 = 3 (UC6 예외 1)
+NOTIFY_RETRY_DELAY_SEC = float(os.environ.get("NOTIFY_RETRY_DELAY_SEC", "1"))  # 재시도 사이 대기 (1초, 2초, 4초…)
+
+# ---- 운영자 (UC7 미열람 비율 확인, SPRINT 3) ----
+# 쉼표로 아이디를 적는다. 시연 모드에서는 시연 계정도 운영자다.
+ADMIN_IDS = {x.strip() for x in os.environ.get("ADMIN_IDS", "").split(",") if x.strip()}
+UNREAD_GOAL = 0.20  # 비즈니스 목표: 지원 자격을 충족하는 공고 중 마감까지 미열람 비율 20% 이하
+# 미열람 비율 분모에 '확인 필요' 공고를 넣을지. 0: 지원 가능만 (중간발표 01 · 백로그 #14), 1: 확인 필요 포함 (README 1장)
+UNREAD_INCLUDE_CHECK = os.environ.get("UNREAD_INCLUDE_CHECK", "0").strip() == "1"
 USER_AGENT = "NotchilppeonBot/0.2 (GNU SW Engineering class project)"
 
 # 시연 모드: 시연 계정(demo·test), 모의 게시판, 시연 초기화(/demo/reset)를 켠다. 실제로 쓸 때는 0.
@@ -60,6 +73,24 @@ DEMO_MODE = os.environ.get("DEMO_MODE", "0").strip().lower() in ("1", "true", "y
 # 예전 시연 계정(demo/demo1234, test/test1234)은 흔한 비밀번호라 브라우저가 '유출된 비밀번호' 경고를 띄워서 쓰지 않는다.
 DEMO_ID = os.environ.get("DEMO_ID", "").strip() or "notchil-demo"
 DEMO_PASSWORD = os.environ.get("DEMO_PASSWORD", "").strip()
+
+
+def self_url_warning():
+    """운영 모드인데 알림 링크 주소(SELF_URL)가 이 컴퓨터에서만 열리는 주소면 경고 문장, 아니면 None."""
+    from urllib.parse import urlparse
+
+    host = (urlparse(SELF_URL).hostname or "").lower()
+    if DEMO_MODE or host not in ("127.0.0.1", "localhost", "0.0.0.0", "::1"):
+        return None
+    return (
+        f"[놓칠뻔] 알림 링크 주소가 {SELF_URL} 입니다. 이 컴퓨터에서만 열려서 알림을 받은 휴대폰·다른 PC에서는 "
+        "'이 공고 확인하기'가 열리지 않습니다. .env 의 SELF_URL 을 다른 기기에서 열리는 주소로 바꾸세요."
+    )
+
+
+def is_admin(login_id):
+    """운영자인지 (ADMIN_IDS, 시연 모드면 시연 계정 포함)."""
+    return bool(login_id) and (login_id in ADMIN_IDS or (DEMO_MODE and login_id == DEMO_ID))
 
 
 def demo_credentials():

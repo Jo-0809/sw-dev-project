@@ -3,10 +3,12 @@
 정상   목록 요청 → 프로필 조회 → 판정 엔진 → 지원 가능 공지를 마감일 순 정렬 → 표시
 대안 1 전체 보기 (지원 불가·확인 필요·모집 공고 아님까지)
 대안 2 원문 링크 선택 → 원문 페이지
+대안 3 달력 보기 → 지원 가능 공고를 마감일 칸에 표시 (US-09 마감 D-day 달력, SPRINT 3에서 추가)
 예외 1 프로필 없음 → 프로필 입력 화면 (2-1)
 예외 2 지원 가능 공고 없음 → '현재 지원 가능한 공고가 없습니다' (5-6)
 """
 
+import calendar
 from datetime import date
 
 from ... import config
@@ -124,3 +126,32 @@ def request_detail(account_id, notice_id):  # 상세를 요청한다(계정, 번
         "dday": _dday(n["deadline"]),
         "verified": [c for c in conds if c["verified"]],
     }
+
+
+def request_calendar(account_id, year=None, month=None):  # 달력을 요청한다(계정, 월)
+    """대안 3: 지원 가능 공고를 마감일 칸에 놓은 한 달 달력 (월요일 시작). 마감 지난 지원 가능 공고도 흐리게 둔다.
+    마감일을 확인하지 못한 공고는 칸이 없어 개수만 돌려준다."""
+    today = config.today()
+    year, month = year or today.year, month or today.month
+    out, live, past = _collect_items(account_id, "calendar")
+    possible = [i for i in live + past if i["verdict"] == "지원 가능"]
+    by_day = {}
+    for i in _sort_by_deadline([i for i in possible if i["dday"] is not None]):
+        d = date.fromisoformat(i["notice"]["deadline"][:10])
+        by_day.setdefault(d, []).append(i)
+    weeks = [
+        [{"date": d, "in_month": d.month == month, "today": d == today, "items": by_day.get(d, [])} for d in week]
+        for week in calendar.Calendar(firstweekday=0).monthdatescalendar(year, month)
+    ]
+    prev_y, prev_m = (year - 1, 12) if month == 1 else (year, month - 1)
+    next_y, next_m = (year + 1, 1) if month == 12 else (year, month + 1)
+    out.update(
+        year=year,
+        month=month,
+        weeks=weeks,
+        prev=f"{prev_y}-{prev_m:02d}",
+        next=f"{next_y}-{next_m:02d}",
+        this_month=sum(len(v) for d, v in by_day.items() if (d.year, d.month) == (year, month)),
+        undated=sum(i["dday"] is None for i in possible),
+    )
+    return out

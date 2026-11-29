@@ -106,3 +106,38 @@ def two_accounts(unit_db):
     account.create("user-a", "pw-a-1234")
     account.create("user-b", "pw-b-1234")
     return account.match("user-a", "pw-a-1234"), account.match("user-b", "pw-b-1234")
+
+
+@pytest.fixture
+def world(two_accounts):
+    """SPRINT 3 테스트용 작은 세계: 계정 A(소프트웨어공학과 2학년)·B(같은 프로필), 출처 1개를 둘 다 관심 출처로.
+    world.notice(마감일, 학년 조건) 로 공지를 넣는다. 판정은 학년 조건으로 정해진다
+    ('전 학년' → 지원 가능, '4학년' → 지원 불가, 상태 '확인 필요' → 확인 필요)."""
+    from types import SimpleNamespace
+
+    from app.dm.db import connect
+    from app.pd.notice import condition, notice
+    from app.pd.source import source, subscription
+    from app.pd.user import profile
+
+    a, b = two_accounts
+    sid = source.add("시험 게시판", "https://t.example", mi="1", bbs_id="t", kind="custom")
+    for aid in (a, b):
+        profile.save(aid, "경상국립대학교", "소프트웨어공학과", 2, "재학")
+        subscription.save(aid, sid)
+    counter = iter(range(1, 1000))
+
+    def add_notice(deadline, grade="전 학년", status=notice.DONE, title=None):
+        k = next(counter)
+        nid = notice.insert(
+            sid, {"ntt_sn": str(k), "title": title or f"공고 {k}", "body": "본문", "url": f"https://t/{k}"}
+        )
+        notice.save_result(nid, status, deadline=deadline)
+        condition.save_all(nid, [{"item": "학년", "value": grade, "evidence": grade}])
+        return nid
+
+    def view(aid, nid, at):
+        with connect() as c:
+            c.execute("INSERT INTO view_log(account_id, notice_id, viewed_at) VALUES (?,?,?)", (aid, nid, at))
+
+    return SimpleNamespace(a=a, b=b, source_id=sid, notice=add_notice, view=view)

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% set nav = 'calendar' %}
+{% set p = data.profile %}
+{% block title %}마감 달력{% endblock %}
+{% block content %}
+<div class="list-head">
+  <div>
+    <h1>마감 달력 <span class="cal-month">{{ data.year }}년 {{ data.month }}월</span></h1>
+    <p class="basis">{{ p.department }} · {{ p.grade }}학년 · {{ p.status }} 기준 지원 가능 공고를 마감일에 표시했어요 <a href="/profile">변경</a></p>
+  </div>
+  <div class="tabs">
+    <a href="/calendar?month={{ data.prev }}">‹ 이전 달</a>
+    <a href="/calendar">이번 달</a>
+    <a href="/calendar?month={{ data.next }}">다음 달 ›</a>
+  </div>
+</div>
+
+{% if not data.subscriptions %}
+<div class="card empty-state">
+  <p class="big">관심 출처를 먼저 등록하세요</p>
+  <a class="btn primary" href="/sources">관심 출처 등록하기</a>
+</div>
+{% else %}
+<table class="cal">
+  <thead><tr>{% for w in '월화수목금토일' %}<th class="{{ 'sun' if w == '일' }}">{{ w }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for week in data.weeks %}
+  <tr>
+    {% for c in week %}
+    <td class="{{ 'out' if not c.in_month }} {{ 'today' if c.today }}">
+      <div class="day">{{ c.date.day }}{% if c.today %} <span class="today-tag">오늘</span>{% endif %}</div>
+      {% for i in c['items'] %}
+      <a class="cal-item {{ 'past' if i.expired }} {{ 'hot' if not i.expired and i.dday <= 3 }}" href="/notices/{{ i.notice.id }}?back=calendar"
+         title="{{ i.notice.title }} · 마감 {{ i.notice.deadline }}">
+        <b>{% if i.expired %}마감{% elif i.dday == 0 %}D-day{% else %}D-{{ i.dday }}{% endif %}</b> {{ i.notice.title }}
+        {% if not i.viewed %}<span class="unread-dot" aria-label="안 읽음">●</span>{% endif %}
+      </a>
+      {% endfor %}
+    </td>
+    {% endfor %}
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="hint">이 달에 마감하는 지원 가능 공고 {{ data.this_month }}건{% if data.undated %} · 마감일을 확인하지 못한 지원 가능 공고 {{ data.undated }}건은 <a href="/notices">공고 목록</a>에만 있어요{% endif %}.</p>
+{% endif %}
+<p class="legend">마감 3일 이내는 검은 칸, 마감 지난 공고는 흐리게 표시해요. <span class="unread-dot">●</span>는 아직 열지 않은 공고예요. 누르면 공고 상세로 가요.</p>
+{% endblock %}
