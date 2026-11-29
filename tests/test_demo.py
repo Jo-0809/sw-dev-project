@@ -25,6 +25,28 @@ def test_evaluation_rule_baseline():
     assert s["verdict_acc"] is not None and s["fabricated"] >= 0
 
 
+def test_evidence_pass_excludes_not_recruitment(monkeypatch):
+    """모집 공고 아님으로 판별한 공지의 조건은 근거 통과·지어냄에서도 뺀다 (분모 pred_conds 와 같은 범위).
+    2026-11-29 Gemini 측정에서 성적포기 공지의 조건 2개가 분자에만 들어가 근거 통과율이 110%로 나왔다."""
+    from app.demo import evaluation
+    from app.pd.collect import extract_ctl
+
+    def fake_llm(title, body, provider=None, mode=None):
+        line = next(x for x in body.splitlines() if len(x.strip()) >= 4).strip()
+        fake = {"item": "기타", "value": "조건", "evidence": line}  # 원문에 있는 문장 → 근거 대조 통과
+        info = {"provider": "gemini", "model": "fake", "how": "live", "recorded_at": None, "latency_ms": 1}
+        if "성적포기" in title:  # 모집 공고 아님으로 판별하면서 조건도 돌려준 경우
+            return {"is_recruitment": False, "conditions": [fake, fake]}, info, None
+        return {"is_recruitment": True, "deadline": None, "conditions": [fake]}, info, None
+
+    monkeypatch.setattr(extract_ctl, "run_llm", fake_llm)
+    r = evaluation.run_method("gemini")
+    s, rows = r["summary"], {x["ntt_sn"]: x for x in r["rows"]}
+    assert rows["8707902"]["pred_conds"] == 0
+    assert rows["8707902"]["verified"] == 0 and rows["8707902"]["fabricated"] == 0
+    assert s["evidence_pass"] is not None and s["evidence_pass"] <= 100
+
+
 def test_check_ratio_metric():
     from app.demo import evaluation
 
