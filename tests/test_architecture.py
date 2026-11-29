@@ -27,6 +27,7 @@ HCI_PACKAGE = {
     "source_view": "source",
     "list_view": "notice",
     "detail_view": "notice",
+    "calendar_view": "notice",  # SPRINT 3: 마감 달력 (UC5 대안 3)
     "unread_view": "notice",  # SPRINT 3: 미열람 비율 (UC7)
     "notify_view": "notify",  # SPRINT 3: 알림 설정 (UC6)
 }

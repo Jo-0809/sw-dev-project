@@ -1,4 +1,4 @@
-"""<<boundary>> 공고 상세 화면 (UC5, 5-3 ~ 5-5). 목록·알림 링크(back=alert)에서 들어온다."""
+"""<<boundary>> 공고 상세 화면 (UC5, 5-3 ~ 5-5). 목록·달력·알림 링크(back=alert)에서 들어온다."""
 
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse

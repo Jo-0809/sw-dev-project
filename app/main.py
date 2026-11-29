@@ -15,6 +15,7 @@ from markupsafe import escape
 from . import config
 from .dm import db
 from .hci import (
+    calendar_view,
     common,
     detail_view,
     list_view,
@@ -84,6 +85,7 @@ for view in (
     source_view,
     list_view,
     detail_view,
+    calendar_view,
     notify_view,
     unread_view,
 ):

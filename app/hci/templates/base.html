@@ -12,6 +12,7 @@
   <a class="logo" href="/notices">놓칠뻔</a>
   <nav>
     <a href="/notices" class="{{ 'on' if nav == 'notices' }}">공고</a>
+    <a href="/calendar" class="{{ 'on' if nav == 'calendar' }}">달력</a>
     <a href="/sources" class="{{ 'on' if nav == 'sources' }}">관심 출처</a>
     <a href="/notify" class="{{ 'on' if nav == 'notify' }}">알림</a>
     <a href="/profile" class="{{ 'on' if nav == 'profile' }}">내 정보</a>
@@ -26,7 +27,7 @@
 </main>
 {% block toast %}{% endblock %}
 <footer class="demo-foot">
-  SPRINT 1~2 데모{% for f in footer_items %} · {{ f }}{% endfor %}
+  SPRINT 1~3 데모{% for f in footer_items %} · {{ f }}{% endfor %}
   · 오늘 {{ today.isoformat() }}{{ ' (시연 날짜 고정)' if demo_today }}
 </footer>
 <script>
