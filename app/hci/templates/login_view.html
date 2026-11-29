@@ -8,7 +8,7 @@
   <ul class="three">
     <li><b>모아요</b> 등록한 학교·기관 게시판의 새 공지를 자동으로 모아요</li>
     <li><b>골라요</b> 내 학과·학년·재학 상태로 지원 가능 여부를 판정해요</li>
-    <li><b>알려요</b> 판정 근거를 원문 문장과 함께 보여 줘요</li>
+    <li><b>알려요</b> 마감이 다가온 공고를 디스코드로 알려 주고, 판정 근거를 원문 문장과 함께 보여 줘요</li>
   </ul>
 </section>
 <section class="card login-card">
@@ -18,7 +18,9 @@
   {% if error == 'mismatch' %}
   <div class="alert">아이디 또는 비밀번호가 올바르지 않습니다</div>
   {% endif %}
+  {% if next_url %}<div class="banner subtle">로그인하면 보던 화면으로 바로 이동해요.</div>{% endif %}
   <form method="post" action="/login" novalidate id="loginForm">
+    {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
     <label>아이디
       <input name="login_id" value="{{ login_id_value or '' }}" autocomplete="username"
              class="{{ 'err' if error == 'mismatch' or (missing and 'login_id' in missing) }}">

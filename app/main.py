@@ -14,9 +14,21 @@ from markupsafe import escape
 
 from . import config
 from .dm import db
-from .hci import common, detail_view, list_view, login_view, main_view, profile_view, source_view
+from .hci import (
+    calendar_view,
+    common,
+    detail_view,
+    list_view,
+    login_view,
+    main_view,
+    notify_view,
+    profile_view,
+    source_view,
+    unread_view,
+)
 from .pd.collect.collect_scheduler import scheduler
 from .pd.external import llm_client, web
+from .pd.notify.notify_scheduler import notify_scheduler
 from .pd.source import presets
 from .pd.user import account
 
@@ -26,6 +38,8 @@ FETCH_TEXT = {"replay": "저장된 실제 응답 재생", "live": "실제 요청
 def seed():
     db.init_db()
     presets.seed()
+    if config.self_url_warning():  # 운영 모드에서 알림 링크가 이 컴퓨터에서만 열리는 주소일 때
+        logging.getLogger("uvicorn").warning(config.self_url_warning())
     if config.DEMO_MODE:
         from .demo import seed as demo_seed
 
@@ -41,7 +55,9 @@ def seed():
 async def lifespan(app):
     seed()
     scheduler.start()
+    notify_scheduler.start()
     yield
+    notify_scheduler.stop()
     scheduler.stop()
 
 
@@ -64,7 +80,17 @@ def _fetch_banner(request, account_id):
 
 app = FastAPI(title="놓칠뻔", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=common.STATIC_DIR), name="static")
-for view in (main_view, login_view, profile_view, source_view, list_view, detail_view):
+for view in (
+    main_view,
+    login_view,
+    profile_view,
+    source_view,
+    list_view,
+    detail_view,
+    calendar_view,
+    notify_view,
+    unread_view,
+):
     app.include_router(view.router)
 common.register_footer(_status_footer)
 common.register_panel("source_view", "top", _fetch_banner)

@@ -1,4 +1,4 @@
-"""테스트 공통 — 환경 변수, 테스트 서버, 테스트 계정.
+"""테스트 공통 — 환경 변수, 테스트 서버, 테스트 계정, 단위 테스트용 빈 DB.
 
 실행: python -m pytest -q
 모의 게시판과 저장된 실제 응답(recordings/web)을 쓰므로 인터넷 연결 없이 돈다. API 키는 쓰지 않는다.
@@ -84,3 +84,60 @@ def mock_notices(test_account):
 
 def login(session, login_id=TEST_ID, pw=TEST_PW):
     return session.post(BASE + "/login", data={"login_id": login_id, "password": pw})
+
+
+# ---- 단위 테스트용 (tests/unit) — 서버를 띄우지 않고 테스트마다 빈 DB를 새로 만든다 ----
+@pytest.fixture
+def unit_db(tmp_path, monkeypatch):
+    """config.DB_PATH 를 임시 파일로 바꾸고 스키마를 만든다. 테스트가 끝나면 원래 값으로 돌아간다."""
+    from app import config
+    from app.dm import db
+
+    monkeypatch.setattr(config, "DB_PATH", tmp_path / "unit.db")
+    db.init_db()
+    return tmp_path / "unit.db"
+
+
+@pytest.fixture
+def two_accounts(unit_db):
+    """계정 두 개 (관심 출처·프로필은 계정 번호가 있어야 저장된다)."""
+    from app.pd.user import account
+
+    account.create("user-a", "pw-a-1234")
+    account.create("user-b", "pw-b-1234")
+    return account.match("user-a", "pw-a-1234"), account.match("user-b", "pw-b-1234")
+
+
+@pytest.fixture
+def world(two_accounts):
+    """SPRINT 3 테스트용 작은 세계: 계정 A(소프트웨어공학과 2학년)·B(같은 프로필), 출처 1개를 둘 다 관심 출처로.
+    world.notice(마감일, 학년 조건) 로 공지를 넣는다. 판정은 학년 조건으로 정해진다
+    ('전 학년' → 지원 가능, '4학년' → 지원 불가, 상태 '확인 필요' → 확인 필요)."""
+    from types import SimpleNamespace
+
+    from app.dm.db import connect
+    from app.pd.notice import condition, notice
+    from app.pd.source import source, subscription
+    from app.pd.user import profile
+
+    a, b = two_accounts
+    sid = source.add("시험 게시판", "https://t.example", mi="1", bbs_id="t", kind="custom")
+    for aid in (a, b):
+        profile.save(aid, "경상국립대학교", "소프트웨어공학과", 2, "재학")
+        subscription.save(aid, sid)
+    counter = iter(range(1, 1000))
+
+    def add_notice(deadline, grade="전 학년", status=notice.DONE, title=None):
+        k = next(counter)
+        nid = notice.insert(
+            sid, {"ntt_sn": str(k), "title": title or f"공고 {k}", "body": "본문", "url": f"https://t/{k}"}
+        )
+        notice.save_result(nid, status, deadline=deadline)
+        condition.save_all(nid, [{"item": "학년", "value": grade, "evidence": grade}])
+        return nid
+
+    def view(aid, nid, at):
+        with connect() as c:
+            c.execute("INSERT INTO view_log(account_id, notice_id, viewed_at) VALUES (?,?,?)", (aid, nid, at))
+
+    return SimpleNamespace(a=a, b=b, source_id=sid, notice=add_notice, view=view)

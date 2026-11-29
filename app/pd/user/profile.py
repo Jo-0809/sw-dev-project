@@ -9,6 +9,11 @@ def find(account_id):  # 조회한다(계정) : 프로필
     return dict(row) if row else None
 
 
+def all_profiles():  # 조회한다() : 프로필 목록 (미열람 집계용, UC7)
+    with connect() as c:
+        return [dict(r) for r in c.execute("SELECT * FROM profile ORDER BY account_id")]
+
+
 def save(account_id, university, department, grade, status):  # 저장한다(소속 대학, 학과, 학년, 재학 상태)
     with connect() as c:
         c.execute(

@@ -73,7 +73,7 @@ CREATE TABLE IF NOT EXISTS view_log (                 -- 열람 기록
     viewed_at TEXT NOT NULL,
     PRIMARY KEY (account_id, notice_id)
 );
--- SPRINT 3 범위 (지금은 사용하지 않음)
+-- 알림 (UC6, SPRINT 3): 알림 채널(계정마다 하나), 알림 발송 기록
 CREATE TABLE IF NOT EXISTS notify_channel (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     account_id INTEGER NOT NULL REFERENCES account(id),

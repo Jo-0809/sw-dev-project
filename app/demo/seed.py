@@ -1,7 +1,7 @@
 """시연 데이터 넣기·지우기 (시연 모드 전용). 운영 코드는 이 모듈을 부르지 않는다 (app/main.py 만 부름).
 
 run()             실패 확인 출처, 시연 계정, 모의 게시판 출처를 넣는다 (예전 판의 흔한 비밀번호 계정 정리 포함)
-reset_demo_data() 수집한 공지·조건·기록·프로필·관심 출처·직접 입력 출처를 지운다 (계정은 남김)
+reset_demo_data() 수집한 공지·조건·기록(열람·알림 발송 포함)·프로필·관심 출처·직접 입력 출처를 지운다 (계정·알림 채널은 남김)
 """
 
 from .. import config
@@ -56,7 +56,7 @@ def run():
 def reset_demo_data():
     """시연 초기화. DB 전체를 지우므로 시연 모드에서만 부른다."""
     with connect() as c:
-        for t in ("view_log", "condition", "notice", "failure_log", "subscription", "profile"):
+        for t in ("notify_log", "view_log", "condition", "notice", "failure_log", "subscription", "profile"):
             c.execute(f"DELETE FROM {t}")
         c.execute("DELETE FROM source WHERE kind='custom'")
     mockdata.reset()

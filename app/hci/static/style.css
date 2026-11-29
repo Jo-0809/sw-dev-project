@@ -171,3 +171,45 @@ details.not-recruit { margin-top: 14px; padding: 12px 16px; }
 details.not-recruit summary { cursor: pointer; font-weight: 600; }
 details.not-recruit ul.plain { list-style: none; margin: 10px 0 0; padding: 0; }
 details.not-recruit ul.plain li { padding: 6px 0; border-top: 1px solid var(--line, #e3e6ea); }
+
+/* SPRINT 3 — 마감 달력 (US-09) */
+.cal-month { font-weight: 500; color: var(--sub); font-size: 18px; margin-left: 6px; }
+.tabs a:not(:first-child):not(:last-child) { border-left: 0; }
+table.cal { width: 100%; border-collapse: collapse; table-layout: fixed; background: #fff; border: 1px solid var(--line); }
+table.cal th { font-size: 13px; color: var(--sub); padding: 8px; border-bottom: 1px solid var(--line); background: #fafbfc; }
+table.cal th.sun { color: #b42318; }
+table.cal td { height: 108px; vertical-align: top; padding: 6px; border: 1px solid var(--line); }
+table.cal td.out { background: #fafbfc; }
+table.cal td.out .day { color: #b9bfc9; }
+table.cal td.today { box-shadow: inset 0 0 0 2px var(--accent); }
+table.cal .day { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.today-tag { background: var(--accent); color: #fff; font-size: 11px; padding: 0 5px; border-radius: 4px; font-weight: 600; }
+.cal-item { display: block; font-size: 12px; line-height: 1.35; padding: 3px 5px; margin-bottom: 3px; border-radius: 5px;
+  border: 1.5px solid var(--ok); background: var(--ok-bg); color: var(--ink); text-decoration: none;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cal-item.hot { background: var(--ink); color: #fff; border-color: var(--ink); }
+.cal-item.past { border-style: dashed; border-color: var(--no); background: #fff; color: var(--no); }
+.unread-dot { color: #b42318; font-size: 10px; vertical-align: middle; margin-right: 3px; }
+.cal-item.hot .unread-dot { color: #ffb4ab; }
+
+/* SPRINT 3 — 미열람 비율 (US-11) */
+.base-form { display: flex; align-items: flex-end; gap: 8px; }
+.base-form label { margin: 0; }
+.base-form input { width: 170px; }
+.stat-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; }
+.stat .label { font-size: 13px; color: var(--sub); font-weight: 700; }
+.big-num { font-size: 44px; font-weight: 800; letter-spacing: -1px; margin: 6px 0; }
+.big-num.small { font-size: 30px; }
+.stat.main.ok { border: 2px solid var(--ok); background: var(--ok-bg); }
+.stat.main.no { border: 2px dashed var(--ink); }
+.verdict-line { font-weight: 700; font-size: 16px; }
+
+/* SPRINT 3 — 알림 설정 (UC6) */
+.channel-now { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.mono { font-family: ui-monospace, Consolas, monospace; font-size: 13px; word-break: break-all; }
+.ok-text { color: var(--ok); font-weight: 700; }
+.no-text { color: #b42318; font-weight: 700; }
+@media (max-width: 760px) {
+  .stat-grid { grid-template-columns: 1fr; }
+  table.cal td { height: 80px; }
+}
