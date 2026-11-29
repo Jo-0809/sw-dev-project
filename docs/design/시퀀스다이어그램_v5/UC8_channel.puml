@@ -1,0 +1,68 @@
+@startuml UC8_channel
+title UC8 · 알림 채널을 설정한다
+hide footbox
+skinparam style strictuml
+skinparam shadowing false
+
+actor "사용자" as U
+participant ":알림 설정 화면" as NotifyView <<boundary>>
+participant ":알림 제어" as NotifyCtl <<control>>
+participant ":알림 채널" as Channel <<entity>>
+participant ":알림 발송 기록" as SendLog <<entity>>
+participant ":알림 발송 연결" as Notifier <<boundary>>
+actor "알림 발송 서비스\n(디스코드)" as Service
+
+U -> NotifyView ++ : 알림 메뉴를 선택한다()
+NotifyView -> NotifyCtl ++ : 채널 = 채널을 조회한다(계정)
+NotifyCtl -> Channel ++ : 채널 = 조회한다(계정)
+Channel --> NotifyCtl -- : 채널
+NotifyCtl --> NotifyView -- : 채널(주소는 끝 4자만)
+NotifyView -> NotifyCtl ++ : 기록 = 최근 발송 기록을 조회한다(계정)
+NotifyCtl -> SendLog ++ : 기록 = 조회한다(계정)
+SendLog --> NotifyCtl -- : 최근 발송 기록
+NotifyCtl --> NotifyView -- : 최근 발송 기록
+NotifyView -> NotifyView : 채널과 기록을 표시한다() (정상 2)
+
+alt 주소 저장 (정상 3~7)
+  U -> NotifyView : 웹훅 주소를 입력한다(주소)
+  U -> NotifyView : 저장 버튼을 누른다()
+  NotifyView -> NotifyCtl ++ : 채널을 저장한다(계정, 주소)
+  NotifyCtl -> NotifyCtl : 주소 형식을 검사한다(주소)
+
+  alt 주소가 비어 있음 (예외 1)
+    NotifyCtl -> NotifyView : 오류를 표시한다("웹훅 주소를 입력하세요")
+  else 디스코드 웹훅 주소가 아님 (예외 2)
+    NotifyCtl -> NotifyView : 오류를 표시한다("디스코드 웹훅 주소가 아니에요")
+  else 형식이 맞음 (정상 6~7)
+    NotifyCtl -> Channel ++ : 저장한다(계정, 디스코드, 주소)
+    deactivate Channel
+    note right of Channel : 계정마다 채널 하나.\n이미 있으면 새 주소로 바꾼다
+    NotifyCtl -> NotifyView : 완료 메시지를 표시한다()
+  end
+  deactivate NotifyCtl
+else 테스트 메시지 (대안 1)
+  U -> NotifyView : 테스트 메시지 보내기를 누른다()
+  NotifyView -> NotifyCtl ++ : 결과 = 테스트 메시지를 보낸다(계정)
+  NotifyCtl -> Channel ++ : 채널 = 조회한다(계정)
+  Channel --> NotifyCtl -- : 채널
+  NotifyCtl -> Notifier ++ : 결과 = 발송한다(채널, 연결 확인 메시지)
+  Notifier -> Service ++ : 메시지를 발송한다(웹훅 주소, 연결 확인 메시지)
+  Service --> Notifier -- : 발송 결과
+  Notifier --> NotifyCtl -- : 결과
+
+  alt 발송 성공
+    NotifyCtl -> NotifyView : 결과를 표시한다("테스트 메시지를 보냈어요")
+  else 발송 실패 (예외 3)
+    NotifyCtl -> NotifyView : 결과를 표시한다("테스트 메시지를 보내지 못했어요")
+  end
+  deactivate NotifyCtl
+else 채널 해제 (대안 2)
+  U -> NotifyView : 해제를 누른다()
+  NotifyView -> NotifyCtl ++ : 채널을 해제한다(계정)
+  NotifyCtl -> Channel ++ : 제거한다(계정)
+  deactivate Channel
+  NotifyCtl -> NotifyView : 완료 메시지를 표시한다()
+  deactivate NotifyCtl
+end
+deactivate NotifyView
+@enduml

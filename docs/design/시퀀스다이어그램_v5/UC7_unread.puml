@@ -1,0 +1,54 @@
+@startuml UC7_unread
+title UC7 · 미열람 비율을 확인한다
+hide footbox
+skinparam style strictuml
+skinparam shadowing false
+
+actor "운영자" as Admin
+participant ":미열람 비율 화면" as UnreadView <<boundary>>
+participant ":미열람 집계 제어" as UnreadCtl <<control>>
+participant ":판정 엔진" as Engine <<control>>
+participant ":학적 프로필" as Profile <<entity>>
+participant ":공지" as Notice <<entity>>
+participant ":열람 기록" as ViewLog <<entity>>
+
+Admin -> UnreadView ++ : 미열람 비율 메뉴를 선택한다()
+
+alt 운영자가 아닌 계정 (예외 1)
+  UnreadView -> UnreadView : 접근을 거부한다()
+else 운영자 계정
+  opt 기준일을 바꾼 경우 (대안 1)
+    Admin -> UnreadView : 기준일을 입력한다(기준일)
+  end
+  UnreadView -> UnreadCtl ++ : 집계 = 미열람 비율을 집계한다(기준일)
+  note right of UnreadCtl : 기준일을 고르지 않으면 오늘(현재 시각)
+  UnreadCtl -> Profile ++ : 프로필 목록 = 조회한다()
+  Profile --> UnreadCtl -- : 프로필 목록
+
+  loop 프로필마다 (정상 2~4)
+    UnreadCtl -> Engine : 판정 목록 = 판정한다(프로필)
+    ref over Engine, Profile : 판정한다(프로필) → UC5와 같음
+    Engine --> UnreadCtl : 판정 목록(판정 값, 판정 근거)
+    UnreadCtl -> ViewLog ++ : 열람 시각 = 열람 시각을 조회한다(계정)
+    ViewLog --> UnreadCtl -- : 공지별 열람 시각
+
+    loop 지원 가능 공지마다
+      UnreadCtl -> Notice ++ : 공지 = 조회한다(번호)
+      Notice --> UnreadCtl -- : 마감일
+      UnreadCtl -> UnreadCtl : 분류한다(공지, 마감일, 열람 시각, 기준 시각)
+    end
+  end
+  note right of UnreadCtl : 기준 시각 전에 마감: 마감 시각까지 열람 기록이 있으면 열람, 없으면 미열람\n  (마감 뒤에 연 공지도 미열람, 그 건수는 따로 셈) (대안 3)\n기준 시각 뒤에 마감: '아직 마감 전인 공고'로 따로 셈 (목표 계산에서 뺌)\n마감일 없음: 개수만 셈 (대안 2)
+
+  UnreadCtl -> UnreadCtl : 비율 = 미열람 비율을 계산한다()
+  UnreadCtl -> UnreadCtl : 달성 = 목표와 비교한다(비율, 20%)
+  UnreadCtl --> UnreadView -- : 집계(비율, 달성 여부, 공지별 대상 계정 수·마감 전 열람 수)
+
+  alt 기준 시각까지 마감된 공지 없음 (예외 2)
+    UnreadView -> UnreadView : 안내를 표시한다("기준일까지 마감된 공고가 없어요")
+  else 마감된 공지 있음 (정상 5)
+    UnreadView -> UnreadView : 집계를 표시한다(집계)
+  end
+end
+deactivate UnreadView
+@enduml

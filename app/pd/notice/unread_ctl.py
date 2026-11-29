@@ -1,15 +1,14 @@
 """<<control>> 미열람 집계 제어 — 지원 자격을 충족하는 공고 중 마감까지 열어 보지 않은 비율 (US-11, UC7 운영자).
 
 비즈니스 목표: 학기 말 기준, 지원 자격을 충족하는 행사 공지 중 마감까지 미열람 비율 20% 이하
-분모를 두 문서가 다르게 적었다.
-  중간발표 01 비즈니스 목표 · 백로그 #14  '지원 가능' 판정 공고 중  → 기본값 (UNREAD_INCLUDE_CHECK=0)
-  README 1장                              '확인 필요'도 분모에 포함     → UNREAD_INCLUDE_CHECK=1
-목표 지표가 아닌 쪽은 화면에 참고 값으로 함께 보여 준다. 팀이 정하면 .env 한 줄로 바꾼다 (코드 수정 없음).
+분모는 '지원 가능' 판정 공고다 (중간발표 01 비즈니스 목표 · 백로그 #14 · README 1장, 2026-11-29 확정).
+'확인 필요'까지 넣은 비율은 화면에 참고 값으로 함께 보여 준다. UNREAD_INCLUDE_CHECK=1 이면 둘을 바꿔
+확인 필요 포함을 목표 지표로 쓴다 (v4.0까지의 README 1장 정의, .env 한 줄로 바꿈).
 
 센 단위는 (계정, 공지) 한 쌍이다.
   분모  프로필이 있는 계정마다, 그 계정의 관심 출처 공지 중 판정이 분모 대상이고 기준 시각 전에 마감된 공지
   분자  그중 마감 시각까지 열람 기록이 없는 쌍. 마감 뒤에 연 것도 미열람 ('마감 후 열람'으로 따로 보여 줌)
-README의 "확인 필요는 … 미열람으로 계산"은 열지 않은 확인 필요 공고를 미열람으로 센다는 뜻으로 읽었다
+확인 필요 포함 값에서도 확인 필요 공고는 열지 않았을 때만 미열람으로 센다
 (연 것까지 미열람으로 세면 확인 필요 공고가 많을수록 목표를 맞출 수 없다).
 마감일을 확인하지 못한 공지는 '마감까지'를 정할 수 없어 분모에서 빼고 개수만 따로 센다.
 판정 결과는 저장하지 않으므로(판정 결과 실체 삭제 결정) 지금 프로필로 다시 판정한 결과로 센다.
@@ -108,8 +107,8 @@ def aggregate(base=None):  # 미열람 비율을 집계한다(기준일)
         "include_check": include_check,
         "target": with_check if include_check else possible_only,  # 목표 지표
         "reference": possible_only if include_check else with_check,  # 참고 값 (다른 정의)
-        "possible": possible_only,  # 지원 가능만 (중간발표 01 · 백로그 #14)
-        "with_check": with_check,  # 확인 필요 포함 (README 1장)
+        "possible": possible_only,  # 지원 가능만 (중간발표 01 · 백로그 #14 · README 1장)
+        "with_check": with_check,  # 확인 필요 포함 (참고 값)
         "open": _summary([p for p in still_open if p["verdict"] in verdicts]),  # 아직 마감 전 (참고)
         "undated": sum(v in verdicts for v in undated),
         "notices": sorted(per_notice.values(), key=lambda r: (r["notice"]["deadline"] or "", r["notice"]["id"])),

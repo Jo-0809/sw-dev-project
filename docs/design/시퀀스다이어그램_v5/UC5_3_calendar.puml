@@ -1,0 +1,54 @@
+@startuml UC5_3_calendar
+title UC5 대안 3 · 달력 보기
+hide footbox
+skinparam style strictuml
+skinparam shadowing false
+
+actor "사용자" as U
+participant ":마감 달력 화면" as CalendarView <<boundary>>
+participant ":공고 상세 화면" as DetailView <<boundary>>
+participant ":프로필 입력 화면" as ProfileView <<boundary>>
+participant ":공고 조회 제어" as QueryCtl <<control>>
+participant ":판정 엔진" as Engine <<control>>
+participant ":학적 프로필" as Profile <<entity>>
+participant ":열람 기록" as ViewLog <<entity>>
+
+U -> CalendarView ++ : 달력 보기를 선택한다(월)
+CalendarView -> QueryCtl ++ : 달력 = 달력을 요청한다(계정, 월)
+QueryCtl -> Profile ++ : 프로필 = 조회한다(계정)
+Profile --> QueryCtl -- : 프로필
+
+alt 프로필 없음 (예외 1)
+  QueryCtl -> CalendarView : "프로필을 먼저 입력하세요" 메시지를 표시한다()
+  deactivate QueryCtl
+  CalendarView -> ProfileView ++ : 표시한다()
+  deactivate ProfileView
+else 프로필 있음
+  activate QueryCtl
+  QueryCtl -> Engine : 판정 목록 = 판정한다(프로필)
+  ref over Engine, Profile : 판정한다(프로필) → UC5와 같음
+  Engine --> QueryCtl : 판정 목록(판정 값, 판정 근거)
+  QueryCtl -> ViewLog ++ : 열람 = 열람 여부를 조회한다(계정)
+  ViewLog --> QueryCtl -- : 열람 여부
+  QueryCtl -> QueryCtl : 지원 가능 공지를 마감일 칸에 놓는다(판정 목록, 월)
+  note right of QueryCtl : 마감 3일 이내는 강조, 열지 않은 공지는 표시,\n마감이 지난 공지는 흐리게, 마감일 없는 공지는 개수만
+  QueryCtl --> CalendarView -- : 달력(날짜 칸, 공지, D-day, 열람 여부)
+  CalendarView -> CalendarView : 달력을 표시한다(달력)
+
+  opt 다른 달 (이전 달 · 다음 달)
+    U -> CalendarView : 달을 바꾼다(월)
+    CalendarView -> QueryCtl ++ : 달력 = 달력을 요청한다(계정, 월)
+    QueryCtl --> CalendarView -- : 달력
+  end
+
+  opt 공지를 선택한 경우 (정상 흐름 6~7로 이어감)
+    U -> CalendarView : 공지를 선택한다(번호)
+    CalendarView -> QueryCtl ++ : 상세를 요청한다(계정, 번호)
+    ref over QueryCtl, ViewLog : 상세를 요청한다(계정, 번호) → UC5 정상 6~7
+    QueryCtl -> DetailView ++ : 표시한다(본문, 참여 조건, 마감일, 판정 근거, 원문 링크)
+    deactivate DetailView
+    deactivate QueryCtl
+  end
+end
+deactivate CalendarView
+@enduml

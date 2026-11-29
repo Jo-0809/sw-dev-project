@@ -63,7 +63,7 @@ NOTIFY_RETRY_DELAY_SEC = float(os.environ.get("NOTIFY_RETRY_DELAY_SEC", "1"))  #
 # 쉼표로 아이디를 적는다. 시연 모드에서는 시연 계정도 운영자다.
 ADMIN_IDS = {x.strip() for x in os.environ.get("ADMIN_IDS", "").split(",") if x.strip()}
 UNREAD_GOAL = 0.20  # 비즈니스 목표: 지원 자격을 충족하는 공고 중 마감까지 미열람 비율 20% 이하
-# 미열람 비율 분모에 '확인 필요' 공고를 넣을지. 0: 지원 가능만 (중간발표 01 · 백로그 #14), 1: 확인 필요 포함 (README 1장)
+# 미열람 비율 분모에 '확인 필요' 공고를 넣을지. 0: 지원 가능만 (기본, 중간발표 01 · 백로그 #14 · README 1장), 1: 확인 필요 포함 (평소에는 참고 값)
 UNREAD_INCLUDE_CHECK = os.environ.get("UNREAD_INCLUDE_CHECK", "0").strip() == "1"
 USER_AGENT = "NotchilppeonBot/0.2 (GNU SW Engineering class project)"
 

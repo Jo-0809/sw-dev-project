@@ -1,0 +1,70 @@
+@startuml UC6_notify
+title UC6 · 마감 임박 알림을 발송한다
+hide footbox
+skinparam style strictuml
+skinparam shadowing false
+
+participant ":알림 스케줄러" as Scheduler <<control>>
+participant ":알림 제어" as NotifyCtl <<control>>
+participant ":판정 엔진" as Engine <<control>>
+participant ":알림 채널" as Channel <<entity>>
+participant ":학적 프로필" as Profile <<entity>>
+participant ":공지" as Notice <<entity>>
+participant ":열람 기록" as ViewLog <<entity>>
+participant ":알림 발송 기록" as SendLog <<entity>>
+participant ":알림 발송 연결" as Notifier <<boundary>>
+actor "알림 발송 서비스\n(디스코드)" as Service
+actor "사용자" as U
+
+note over Scheduler : 시간이 시작하므로\n액터 대신 스케줄러에서 시작\n(발송 시각: 30분마다)
+
+Scheduler -> NotifyCtl ++ : 알림 발송을 시작한다()
+NotifyCtl -> Channel ++ : 대상 목록 = 채널이 설정된 계정을 조회한다()
+Channel --> NotifyCtl -- : 계정과 채널 목록
+
+loop 대상 계정마다
+  NotifyCtl -> Profile ++ : 프로필 = 조회한다(계정)
+  Profile --> NotifyCtl -- : 프로필
+  NotifyCtl -> Engine : 판정 목록 = 판정한다(프로필)
+  ref over Engine, Profile : 판정한다(프로필) → UC5와 같음
+  Engine --> NotifyCtl : 판정 목록(판정 값, 판정 근거) (정상 2)
+
+  loop 지원 가능 공지마다
+    NotifyCtl -> Notice ++ : 공지 = 조회한다(번호)
+    Notice --> NotifyCtl -- : 제목, 출처, 마감일
+  end
+  NotifyCtl -> NotifyCtl : 임박 = 지원 가능 중 마감 3일 이내 공지를 고른다(판정 목록)
+  note right of NotifyCtl : 마감 시각이 이미 지난 공지는\n고르지 않는다 (마감 후 발송 0건)
+  NotifyCtl -> ViewLog ++ : 열람 = 열람 여부를 조회한다(계정, 임박)
+  ViewLog --> NotifyCtl -- : 열람 여부
+  NotifyCtl -> SendLog ++ : 보낸 공지 = 이미 보낸 공지를 조회한다(계정)
+  SendLog --> NotifyCtl -- : 보낸 공지
+  NotifyCtl -> NotifyCtl : 선별 = 열람하지 않았고 보내지 않은 공지만 남긴다(임박, 열람, 보낸 공지) (정상 3)
+
+  alt 선별된 공지 없음 (대안 1): 알림을 보내지 않는다
+    NotifyCtl -> NotifyCtl : 이 계정은 건너뛴다()
+  else 선별된 공지 있음
+    NotifyCtl -> NotifyCtl : 메시지를 생성한다(선별) (정상 4)
+    note right of NotifyCtl : 여러 건이면 마감일 순으로 묶어 하나의 메시지 (대안 2)\n2000자를 넘으면 들어가는 공지까지만 넣는다 (대안 3)
+
+    loop 성공하거나 재발송 3회가 모두 실패할 때까지 (정상 5~6, 예외 1)
+      NotifyCtl -> Notifier ++ : 결과 = 발송한다(채널, 메시지)
+      Notifier -> Service ++ : 메시지를 발송한다(웹훅 주소, 메시지)
+      Service -> U ++ : 알림을 받는다(메시지)
+      deactivate U
+      Service --> Notifier -- : 발송 결과
+      Notifier --> NotifyCtl -- : 결과
+    end
+    note right of NotifyCtl : 재발송 간격 1초 · 2초 · 4초\n(서비스가 기다리라고 하면 그만큼)
+
+    alt 발송 성공 (정상 7)
+      NotifyCtl -> SendLog ++ : 기록한다(계정, 공지, 발송 시각, 결과)
+      deactivate SendLog
+    else 재발송까지 모두 실패 (예외 2): 다음 발송 주기에 다시 고른다
+      NotifyCtl -> SendLog ++ : 실패를 기록한다(계정, 공지, 재시도 횟수)
+      deactivate SendLog
+    end
+  end
+end
+deactivate NotifyCtl
+@enduml
