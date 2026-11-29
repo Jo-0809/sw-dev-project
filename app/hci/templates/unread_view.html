@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% set nav = 'stats' %}
+{% block title %}미열람 비율{% endblock %}
+{% macro pct(s) -%}{{ '-' if s.ratio is none else '%.1f%%'|format(s.ratio * 100) }}{%- endmacro %}
+{% block content %}
+<div class="list-head">
+  <div>
+    <h1>미열람 비율</h1>
+    <p class="basis">운영자 화면 · 비즈니스 목표: 지원 자격을 충족하는 공고 중 마감까지 열람하지 않은 비율 {{ (data.goal * 100)|int }}% 이하</p>
+  </div>
+  <form method="get" action="/stats" class="base-form">
+    <label>기준일 <input type="date" name="base" value="{{ data.base.isoformat() }}"></label>
+    <button class="btn small">집계</button>
+    {% if data.base != data.today %}<a class="btn small ghost" href="/stats">오늘로</a>{% endif %}
+  </form>
+</div>
+
+{% if data.projection %}
+<div class="banner">기준일({{ data.base.isoformat() }})이 오늘({{ data.today.isoformat() }}) 뒤라서, 그날까지 마감되는 공고를 <b>지금까지의 열람 기록</b>으로 센 예상치예요.
+  남은 기간에 공고를 열면 값이 내려가요.</div>
+{% endif %}
+
+<div class="stat-grid">
+  <section class="card stat main {{ 'ok' if data.target.achieved else ('no' if data.target.achieved == false) }}">
+    <div class="label">미열람 비율 (목표 지표 · 지원 가능 + 확인 필요)</div>
+    <div class="big-num">{{ pct(data.target) }}</div>
+    {% if data.target.total %}
+    <div class="verdict-line">{{ '목표 달성' if data.target.achieved else '목표 미달성' }} <span class="sub">(목표 {{ (data.goal * 100)|int }}% 이하)</span></div>
+    <p class="sub">{{ data.target.total }}건 중 미열람 {{ data.target.unread }}건{% if data.target.late %} (그중 마감 뒤에 연 {{ data.target.late }}건){% endif %} · 마감 전 열람 {{ data.target.viewed }}건</p>
+    {% else %}
+    <p class="sub">기준일까지 마감된 공고가 없어요. 기준일을 뒤로 옮기면 예상치를 볼 수 있어요.</p>
+    {% endif %}
+  </section>
+  <section class="card stat">
+    <div class="label">지원 가능만 (참고)</div>
+    <div class="big-num small">{{ pct(data.possible) }}</div>
+    <p class="sub">{{ data.possible.total }}건 중 미열람 {{ data.possible.unread }}건</p>
+  </section>
+  <section class="card stat">
+    <div class="label">아직 마감 전인 공고</div>
+    <div class="big-num small">{{ data.open.viewed }} / {{ data.open.total }}</div>
+    <p class="sub">이미 연 공고 / 전체 (참고, 목표 계산에는 넣지 않음)</p>
+  </section>
+</div>
+
+<section class="card">
+  <h2>기준일까지 마감된 공고 <span class="sub">({{ data.notices|length }}건 · 계정 {{ data.accounts }}개 기준)</span></h2>
+  {% if data.notices %}
+  <table class="tbl small">
+    <tr><th>마감 일시</th><th>공고</th><th>판정</th><th>대상 계정</th><th>마감 전 열람</th></tr>
+    {% for r in data.notices %}
+    <tr><td>{{ r.notice.deadline }}</td><td>{{ r.notice.title }} <span class="sub">{{ r.notice.source_name }}</span></td>
+      <td>{{ r.verdict }}</td><td>{{ r.targets }}</td><td>{{ r.viewed }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="empty">아직 없어요.</p>{% endif %}
+</section>
+
+<p class="legend">README 1장 정의대로 확인 필요 공고도 분모에 넣어요. 센 단위는 (계정, 공고) 한 쌍이에요. 마감 시각까지 열람 기록이 없으면 미열람이고, 마감 뒤에 연 것도 미열람으로 세요.
+  마감일을 확인하지 못한 공고 {{ data.undated }}건은 '마감까지'를 정할 수 없어 뺐어요.
+  판정 결과는 저장하지 않아서 지금 프로필로 다시 판정한 값이에요. 계정별 값은 보여 주지 않아요.</p>
+{% endblock %}

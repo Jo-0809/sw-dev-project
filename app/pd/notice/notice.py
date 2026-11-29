@@ -4,6 +4,7 @@
 """
 
 import json
+from datetime import date, datetime, time
 
 from ...dm.db import connect, now_text
 
@@ -14,6 +15,18 @@ def _row(r):
     d = dict(r)
     d["attachments"] = json.loads(d["attachments"] or "[]")
     return d
+
+
+def deadline_at(text):  # 설계 외: 마감일 글자를 시각으로 ('2026-11-17 18:00' / 날짜만 있으면 그날 끝)
+    """알림 제어(마감 임박·마감 후 발송 금지)와 미열람 집계 제어(마감까지 열람)가 같은 기준을 쓰게 여기 둔다."""
+    if not text:
+        return None
+    try:
+        if len(text) >= 16:
+            return datetime.fromisoformat(text[:16])
+        return datetime.combine(date.fromisoformat(text[:10]), time(23, 59, 59))
+    except ValueError:
+        return None
 
 
 def saved_numbers(source_id):  # 조회한다(출처) : 저장된 번호

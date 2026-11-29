@@ -61,6 +61,11 @@ def login_redirect():
     return RedirectResponse("/login", status_code=303)
 
 
+def is_admin(account_id):
+    """운영자인지 (UC7 미열람 비율). 설정(ADMIN_IDS)과 시연 계정으로 정한다."""
+    return bool(account_id) and config.is_admin(login_ctl.login_id_of(account_id))
+
+
 def redirect(url):
     return RedirectResponse(url, status_code=303)
 
@@ -82,4 +87,5 @@ def render(request, name, account_id=None, **ctx):
         ctx[f"panel_{slot}"] = [Markup(f(request, account_id)) for f in _panels.get((view, slot), [])]
     if account_id:
         ctx.setdefault("login_id", login_ctl.login_id_of(account_id))
+        ctx.setdefault("is_admin", config.is_admin(ctx["login_id"]))
     return templates.TemplateResponse(request, name, ctx)

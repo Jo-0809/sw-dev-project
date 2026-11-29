@@ -27,6 +27,7 @@ HCI_PACKAGE = {
     "source_view": "source",
     "list_view": "notice",
     "detail_view": "notice",
+    "unread_view": "notice",  # SPRINT 3: 미열람 비율 (UC7)
 }
 HCI_COMMON_ALLOWED = {"user"}
 

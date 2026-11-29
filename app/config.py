@@ -52,6 +52,11 @@ LOGIN_DAYS = 1  # 자동 로그인을 고르지 않았을 때
 COLLECT_INTERVAL_MIN = int(os.environ.get("COLLECT_INTERVAL_MIN", "30"))  # 수집 스케줄러: 수집 주기
 SCHEDULER_ENABLED = os.environ.get("SCHEDULER_ENABLED", "1") == "1"
 HTTP_TIMEOUT = float(os.environ.get("HTTP_TIMEOUT", "10"))
+
+# ---- 운영자 (UC7 미열람 비율 확인, SPRINT 3) ----
+# 쉼표로 아이디를 적는다. 시연 모드에서는 시연 계정도 운영자다.
+ADMIN_IDS = {x.strip() for x in os.environ.get("ADMIN_IDS", "").split(",") if x.strip()}
+UNREAD_GOAL = 0.20  # 비즈니스 목표: 지원 가능 공고 중 마감까지 미열람 비율 20% 이하
 USER_AGENT = "NotchilppeonBot/0.2 (GNU SW Engineering class project)"
 
 # 시연 모드: 시연 계정(demo·test), 모의 게시판, 시연 초기화(/demo/reset)를 켠다. 실제로 쓸 때는 0.
@@ -60,6 +65,11 @@ DEMO_MODE = os.environ.get("DEMO_MODE", "0").strip().lower() in ("1", "true", "y
 # 예전 시연 계정(demo/demo1234, test/test1234)은 흔한 비밀번호라 브라우저가 '유출된 비밀번호' 경고를 띄워서 쓰지 않는다.
 DEMO_ID = os.environ.get("DEMO_ID", "").strip() or "notchil-demo"
 DEMO_PASSWORD = os.environ.get("DEMO_PASSWORD", "").strip()
+
+
+def is_admin(login_id):
+    """운영자인지 (ADMIN_IDS, 시연 모드면 시연 계정 포함)."""
+    return bool(login_id) and (login_id in ADMIN_IDS or (DEMO_MODE and login_id == DEMO_ID))
 
 
 def demo_credentials():

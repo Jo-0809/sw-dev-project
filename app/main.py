@@ -14,7 +14,16 @@ from markupsafe import escape
 
 from . import config
 from .dm import db
-from .hci import common, detail_view, list_view, login_view, main_view, profile_view, source_view
+from .hci import (
+    common,
+    detail_view,
+    list_view,
+    login_view,
+    main_view,
+    profile_view,
+    source_view,
+    unread_view,
+)
 from .pd.collect.collect_scheduler import scheduler
 from .pd.external import llm_client, web
 from .pd.source import presets
@@ -64,7 +73,15 @@ def _fetch_banner(request, account_id):
 
 app = FastAPI(title="놓칠뻔", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=common.STATIC_DIR), name="static")
-for view in (main_view, login_view, profile_view, source_view, list_view, detail_view):
+for view in (
+    main_view,
+    login_view,
+    profile_view,
+    source_view,
+    list_view,
+    detail_view,
+    unread_view,
+):
     app.include_router(view.router)
 common.register_footer(_status_footer)
 common.register_panel("source_view", "top", _fetch_banner)
