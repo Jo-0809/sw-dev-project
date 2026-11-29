@@ -100,7 +100,7 @@ def _parse_board_url(url):
     return None
 
 
-def _find_posts(url, rss):  # 설계 외: 게시글 목록이 있는지 (UC3 예외 3)
+def _find_posts(url, rss):  # 게시글 목록을 확인한다(응답) : 있음 (UC3 예외 3, 접속 확인을 함께 함)
     """(접속 가능 여부, 게시물 번호 있음). RSS 주소가 있으면 먼저 보고(UC4 정상 2와 같은 순서), 안 되면 목록 HTML."""
     if rss:
         ok, text = web.check_reachable(rss)  # 접속을 확인한다(주소)

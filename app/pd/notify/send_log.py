@@ -17,7 +17,7 @@ def record_failure(account_id, notice_id, retry):  # 실패를 기록한다(계�
     record(account_id, notice_id, FAILED, retry)
 
 
-def sent_ids(account_id):  # 설계 외: 이미 보낸 공지 (같은 공지를 두 번 보내지 않는다)
+def sent_ids(account_id):  # 이미 보낸 공지를 조회한다(계정) : 보낸 공지 (같은 공지를 두 번 보내지 않는다)
     with connect() as c:
         rows = c.execute(
             "SELECT DISTINCT notice_id FROM notify_log WHERE account_id=? AND result=?", (account_id, SENT)
@@ -25,7 +25,7 @@ def sent_ids(account_id):  # 설계 외: 이미 보낸 공지 (같은 공지를 
         return {r["notice_id"] for r in rows}
 
 
-def recent(account_id=None, limit=10):  # 설계 외: 알림 설정 화면의 최근 발송 기록
+def recent(account_id=None, limit=10):  # 조회한다(계정) : 최근 발송 기록 (계정 없이 부르면 시연 패널용 전체)
     q = (
         "SELECT l.*, n.title FROM notify_log l LEFT JOIN notice n ON n.id=l.notice_id "
         + ("WHERE l.account_id=? " if account_id else "")

@@ -140,7 +140,7 @@ class NotifyCtl:
         address = (address or "").strip()
         if not address:
             return False, "empty"
-        if not notifier.valid_address(address):
+        if not notifier.valid_address(address):  # 주소 형식을 검사한다(주소)
             return False, "invalid"
         channel.save(account_id, notifier.DISCORD, address)  # 저장한다(계정, 종류, 주소)
         return True, None
@@ -156,11 +156,11 @@ class NotifyCtl:
             ch, "**[놓칠뻔] 알림 채널 연결 확인**\n이 채널로 마감이 다가온 지원 가능 공고를 알려 드릴게요."
         )
 
-    def channel_of(self, account_id):  # 설계 외: 화면 표시용 (주소는 가려서)
+    def channel_of(self, account_id):  # 채널을 조회한다(계정) : 채널 (주소는 끝 4자만 보이게 가려서)
         ch = channel.find(account_id)
         return None if ch is None else {**ch, "masked": notifier.mask(ch["address"])}
 
-    def history(self, account_id, limit=10):  # 설계 외: 이 계정의 최근 발송 기록
+    def history(self, account_id, limit=10):  # 최근 발송 기록을 조회한다(계정) : 기록
         return send_log.recent(account_id, limit)
 
 

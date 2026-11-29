@@ -135,7 +135,7 @@ def request_calendar(account_id, year=None, month=None):  # 달력을 요청한�
     year, month = year or today.year, month or today.month
     out, live, past = _collect_items(account_id, "calendar")
     possible = [i for i in live + past if i["verdict"] == "지원 가능"]
-    by_day = {}
+    by_day = {}  # 지원 가능 공지를 마감일 칸에 놓는다(판정 목록, 월)
     for i in _sort_by_deadline([i for i in possible if i["dday"] is not None]):
         d = date.fromisoformat(i["notice"]["deadline"][:10])
         by_day.setdefault(d, []).append(i)
