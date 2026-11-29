@@ -1,7 +1,7 @@
 놓칠뻔 · 시퀀스 다이어그램 (PlantUML) v5
 
 기준
-- 유스케이스 명세서 v5 (놓칠뻔_유스케이스_명세서_v5.pptx, LMS 중간발표 최종본 FINAL을 바탕으로 SPRINT 3 구현을 반영)
+- 유스케이스 다이어그램·명세서 v5 (놓칠뻔_유스케이스_다이어그램_명세서_v5.pptx, LMS 중간발표 최종본 FINAL을 바탕으로 SPRINT 3 구현을 반영)
 - 클래스 목록 v5 (경계 12, 제어 14, 실체 11 = 37개)
 - 실습 8-2 : 액터를 맨 왼쪽, 객체는 ":클래스명", 메시지는 받는 쪽의 연산(메서드 호출 형태), 반복·분기는 loop / alt / opt 프레임
 
@@ -52,6 +52,6 @@ v4 팀 확인 목록의 처리
 2. UC5 시작 조건과 예외 1(프로필 없음)의 모순 → 명세서 v5에서 UC5 시작 조건을 '로그인한 상태이다'로 고침
 
 여는 방법과 내보내기
-- PNG(240dpi)와 SVG를 함께 둔다. PPT 에는 PNG를 넣었다
-- 명령줄 : java -jar plantuml.jar -tsvg *.puml  /  java -jar plantuml.jar -tpng -Sdpi=240 *.puml
+- PNG(240dpi)만 둔다. PPT 에도 이 PNG를 넣었다
+- 명령줄 : java -jar plantuml.jar -tpng -Sdpi=240 *.puml  (SVG가 필요하면 -tsvg)
 - 한글이 네모로 보이면 각 파일의 hide footbox 아래에 skinparam defaultFontName "Malgun Gothic" 을 넣는다
