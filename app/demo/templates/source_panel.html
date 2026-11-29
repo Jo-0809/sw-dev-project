@@ -1,9 +1,10 @@
 {# 시연 패널 (app/demo/demo_routes.py 가 관심 출처 화면 아래쪽에 넣는다). 운영(DEMO_MODE=0)에서는 없다. #}
 <section class="card demo-panel">
   <h2>수집 상태 <span class="sub">(시연 패널)</span></h2>
-  <p>수집 스케줄러가 {{ interval }}분마다 등록된 출처를 확인해요.
-    {% if next_run %}다음 자동 수집 {{ next_run }}.{% endif %}
+  <p>{% if next_run %}수집 스케줄러가 {{ interval }}분마다 등록된 출처를 확인해요. 다음 자동 수집 {{ next_run }}.
+    {% else %}자동 수집이 꺼져 있어요 (SCHEDULER_ENABLED=0). '지금 수집'으로 수집해요.{% endif %}
     {% if last_run.at %} 마지막 수집 {{ last_run.at }}.{% endif %}</p>
+  {% if next_run %}<p class="hint">자동 수집·자동 알림이 켜져 있어요. 발표 중에 끼어들지 않게 하려면 <code>.env</code>에 <code>SCHEDULER_ENABLED=0</code>을 넣고 다시 실행하세요 (시연은 버튼만으로 돼요).</p>{% endif %}
   <div class="actions left">
     <form method="post" action="/collect"><button class="btn primary" {{ 'disabled' if collecting }}>
       {% if collecting %}<span class="spin"></span>수집 중…{% else %}지금 수집{% endif %}</button></form>

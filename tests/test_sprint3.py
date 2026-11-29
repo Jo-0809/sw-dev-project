@@ -124,8 +124,8 @@ def test_calendar_page(s3):
 
 
 def test_unread_page_admin_only(s3):
-    """UC7: 운영자만 볼 수 있다. 기준일을 11-30으로 옮기면 지원 가능 4건 + 확인 필요 2건이 모두 미열람 → 100%.
-    지원 가능 3건을 열면 6건 중 3건 미열람 → 50.0% (지원 가능만은 25.0%)."""
+    """UC7: 운영자만 볼 수 있다. 기준일을 11-30으로 옮기면 지원 가능 4건이 모두 미열람 → 100%, 목표 미달성.
+    3건을 열면 4건 중 1건 미열람 → 25.0%. 참고 값(확인 필요 2건 포함)은 6건 중 3건 → 50.0%."""
     from app import config
     from app.pd.notice import query_ctl
 
@@ -138,7 +138,7 @@ def test_unread_page_admin_only(s3):
     for i in query_ctl.request_list(aid)["items"][:3]:
         s.get(BASE + f"/notices/{i['notice']['id']}")
     page = demo.get(BASE + "/stats?base=2026-11-30").text
-    assert "50.0%" in page and "6건 중 미열람 3건" in page and "25.0%" in page
+    assert "25.0%" in page and "4건 중 미열람 1건" in page and "50.0%" in page and "6건 중 미열람 3건" in page
     assert "미열람 비율" in demo.get(BASE + "/notices").text  # 운영자 메뉴
 
 

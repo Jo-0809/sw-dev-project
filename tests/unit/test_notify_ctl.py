@@ -182,3 +182,25 @@ def test_channel_replace_mask_remove(world):
     assert shown["masked"].endswith("…" + HOOK[-4:]) and "abcdefgh" not in shown["masked"]
     c.remove_channel(world.b)
     assert c.channel_of(world.b) is None
+
+
+# ---- 알림 링크 주소 경고 (운영 모드) ----
+@pytest.mark.parametrize(
+    "demo, url, warn",
+    [
+        (False, "http://127.0.0.1:8000", True),
+        (False, "http://localhost:8000", True),
+        (False, "http://0.0.0.0:8000", True),  # HOST=0.0.0.0 일 때 기본 SELF_URL
+        (False, "https://notchil.example.com", False),
+        (False, "http://192.168.0.10:8000", False),
+        (True, "http://127.0.0.1:8000", False),  # 시연 모드는 같은 노트북에서 여니까 경고 안 함
+    ],
+    ids=["UT-N-22", "UT-N-23", "UT-N-24", "UT-N-25", "UT-N-26", "UT-N-27"],
+)
+def test_self_url_warning(monkeypatch, demo, url, warn):
+    monkeypatch.setattr(config, "DEMO_MODE", demo)
+    monkeypatch.setattr(config, "SELF_URL", url)
+    msg = config.self_url_warning()
+    assert (msg is not None) is warn
+    if warn:
+        assert url in msg and "SELF_URL" in msg

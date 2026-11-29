@@ -1,15 +1,16 @@
 """<<control>> 미열람 집계 제어 — 지원 자격을 충족하는 공고 중 마감까지 열어 보지 않은 비율 (US-11, UC7 운영자).
 
-비즈니스 목표 (README 1장): 학기 말 기준, 지원 자격을 충족하는 행사 공지 중 마감까지 열람하지 않은 비율 20% 이하
-README 1장: "추출이 불확실해 확인 필요로 분류된 공고는 분모에 포함하며, 미열람으로 계산합니다."
+비즈니스 목표: 학기 말 기준, 지원 자격을 충족하는 행사 공지 중 마감까지 미열람 비율 20% 이하
+분모를 두 문서가 다르게 적었다.
+  중간발표 01 비즈니스 목표 · 백로그 #14  '지원 가능' 판정 공고 중  → 기본값 (UNREAD_INCLUDE_CHECK=0)
+  README 1장                              '확인 필요'도 분모에 포함     → UNREAD_INCLUDE_CHECK=1
+목표 지표가 아닌 쪽은 화면에 참고 값으로 함께 보여 준다. 팀이 정하면 .env 한 줄로 바꾼다 (코드 수정 없음).
 
 센 단위는 (계정, 공지) 한 쌍이다.
-  목표 지표  분모: 프로필이 있는 계정마다, 그 계정의 관심 출처 공지 중 판정이 '지원 가능' 또는 '확인 필요'이고
-             기준 시각 전에 마감된 공지 (확인 필요를 분모에 넣는다)
-             분자: 그중 마감 시각까지 열람 기록이 없는 쌍. 마감 뒤에 연 것도 미열람 ('마감 후 열람'으로 따로 보여 줌)
-  참고 값    '지원 가능만' — 확인 필요를 뺀 같은 계산
-README의 '미열람으로 계산'은 열어 보지 않은 확인 필요 공고를 미열람으로 센다는 뜻으로 읽었다
-(연 것까지 미열람으로 세면 확인 필요 공고가 많을수록 목표를 맞출 수 없다). 이 해석은 DEMO.md 9장에 적었다.
+  분모  프로필이 있는 계정마다, 그 계정의 관심 출처 공지 중 판정이 분모 대상이고 기준 시각 전에 마감된 공지
+  분자  그중 마감 시각까지 열람 기록이 없는 쌍. 마감 뒤에 연 것도 미열람 ('마감 후 열람'으로 따로 보여 줌)
+README의 "확인 필요는 … 미열람으로 계산"은 열지 않은 확인 필요 공고를 미열람으로 센다는 뜻으로 읽었다
+(연 것까지 미열람으로 세면 확인 필요 공고가 많을수록 목표를 맞출 수 없다).
 마감일을 확인하지 못한 공지는 '마감까지'를 정할 수 없어 분모에서 빼고 개수만 따로 센다.
 판정 결과는 저장하지 않으므로(판정 결과 실체 삭제 결정) 지금 프로필로 다시 판정한 결과로 센다.
 
@@ -60,7 +61,7 @@ def aggregate(base=None):  # 미열람 비율을 집계한다(기준일)
     cutoff = _cutoff(base)
     notices = {}
     closed, still_open = [], []
-    undated = 0
+    undated = []  # 마감일 없는 쌍의 판정
     profiles = profile.all_profiles()  # 조회한다() : 프로필 목록
     for prof in profiles:
         judged = engine.judge(prof)  # 판정한다(프로필) : 판정 목록
@@ -71,7 +72,7 @@ def aggregate(base=None):  # 미열람 비율을 집계한다(기준일)
             n = notices.get(nid) or notices.setdefault(nid, notice.get(nid))  # 조회한다(번호) : 공지
             due = notice.deadline_at(n["deadline"])
             if due is None:
-                undated += 1
+                undated.append(j["verdict"])
                 continue
             at = seen.get(nid)
             viewed_at = datetime.fromisoformat(at) if at else None
@@ -92,7 +93,11 @@ def aggregate(base=None):  # 미열람 비율을 집계한다(기준일)
         )
         row["targets"] += 1
         row["viewed"] += p["in_time"]
-    possible = [p for p in closed if p["verdict"] == POSSIBLE]
+
+    include_check = config.UNREAD_INCLUDE_CHECK
+    verdicts = (POSSIBLE, CHECK) if include_check else (POSSIBLE,)
+    possible_only = _summary([p for p in closed if p["verdict"] == POSSIBLE])
+    with_check = _summary(closed)
     return {
         "base": base,
         "today": config.today(),
@@ -100,9 +105,12 @@ def aggregate(base=None):  # 미열람 비율을 집계한다(기준일)
         "cutoff": cutoff,
         "goal": config.UNREAD_GOAL,
         "accounts": len(profiles),
-        "target": _summary(closed),  # 목표 지표 (지원 가능 + 확인 필요, README 1장)
-        "possible": _summary(possible),  # 참고 (지원 가능만)
-        "open": _summary(still_open),  # 아직 마감 전 (참고)
-        "undated": undated,
+        "include_check": include_check,
+        "target": with_check if include_check else possible_only,  # 목표 지표
+        "reference": possible_only if include_check else with_check,  # 참고 값 (다른 정의)
+        "possible": possible_only,  # 지원 가능만 (중간발표 01 · 백로그 #14)
+        "with_check": with_check,  # 확인 필요 포함 (README 1장)
+        "open": _summary([p for p in still_open if p["verdict"] in verdicts]),  # 아직 마감 전 (참고)
+        "undated": sum(v in verdicts for v in undated),
         "notices": sorted(per_notice.values(), key=lambda r: (r["notice"]["deadline"] or "", r["notice"]["id"])),
     }

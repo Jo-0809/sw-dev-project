@@ -2,6 +2,8 @@
 {% set nav = 'stats' %}
 {% block title %}미열람 비율{% endblock %}
 {% macro pct(s) -%}{{ '-' if s.ratio is none else '%.1f%%'|format(s.ratio * 100) }}{%- endmacro %}
+{% set target_label = '지원 가능 + 확인 필요' if data.include_check else '지원 가능만' %}
+{% set ref_label = '지원 가능만' if data.include_check else '확인 필요 포함' %}
 {% block content %}
 <div class="list-head">
   <div>
@@ -22,7 +24,7 @@
 
 <div class="stat-grid">
   <section class="card stat main {{ 'ok' if data.target.achieved else ('no' if data.target.achieved == false) }}">
-    <div class="label">미열람 비율 (목표 지표 · 지원 가능 + 확인 필요)</div>
+    <div class="label">미열람 비율 (목표 지표 · {{ target_label }})</div>
     <div class="big-num">{{ pct(data.target) }}</div>
     {% if data.target.total %}
     <div class="verdict-line">{{ '목표 달성' if data.target.achieved else '목표 미달성' }} <span class="sub">(목표 {{ (data.goal * 100)|int }}% 이하)</span></div>
@@ -32,9 +34,9 @@
     {% endif %}
   </section>
   <section class="card stat">
-    <div class="label">지원 가능만 (참고)</div>
-    <div class="big-num small">{{ pct(data.possible) }}</div>
-    <p class="sub">{{ data.possible.total }}건 중 미열람 {{ data.possible.unread }}건</p>
+    <div class="label">{{ ref_label }} (참고)</div>
+    <div class="big-num small">{{ pct(data.reference) }}</div>
+    <p class="sub">{{ data.reference.total }}건 중 미열람 {{ data.reference.unread }}건</p>
   </section>
   <section class="card stat">
     <div class="label">아직 마감 전인 공고</div>
@@ -56,7 +58,7 @@
   {% else %}<p class="empty">아직 없어요.</p>{% endif %}
 </section>
 
-<p class="legend">README 1장 정의대로 확인 필요 공고도 분모에 넣어요. 센 단위는 (계정, 공고) 한 쌍이에요. 마감 시각까지 열람 기록이 없으면 미열람이고, 마감 뒤에 연 것도 미열람으로 세요.
+<p class="legend">{% if data.include_check %}README 1장 정의대로 확인 필요 공고도 분모에 넣어요{% else %}중간발표 비즈니스 목표·백로그 #14 정의대로 지원 가능 공고만 분모에 넣어요{% endif %} (설정 UNREAD_INCLUDE_CHECK). 센 단위는 (계정, 공고) 한 쌍이에요. 마감 시각까지 열람 기록이 없으면 미열람이고, 마감 뒤에 연 것도 미열람으로 세요.
   마감일을 확인하지 못한 공고 {{ data.undated }}건은 '마감까지'를 정할 수 없어 뺐어요.
   판정 결과는 저장하지 않아서 지금 프로필로 다시 판정한 값이에요. 계정별 값은 보여 주지 않아요.</p>
 {% endblock %}

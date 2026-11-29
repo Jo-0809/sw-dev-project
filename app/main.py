@@ -38,6 +38,8 @@ FETCH_TEXT = {"replay": "저장된 실제 응답 재생", "live": "실제 요청
 def seed():
     db.init_db()
     presets.seed()
+    if config.self_url_warning():  # 운영 모드에서 알림 링크가 이 컴퓨터에서만 열리는 주소일 때
+        logging.getLogger("uvicorn").warning(config.self_url_warning())
     if config.DEMO_MODE:
         from .demo import seed as demo_seed
 
