@@ -1,0 +1,14 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "prompt_version": "v4",
+ "recorded_at": "2026-11-29 16:39:23",
+ "latency_ms": 8748,
+ "title": "2026학년도 2학기 학부생 수강신청확인원 제출 안내(구.과기대 포함)",
+ "response": {
+  "is_recruitment": false,
+  "conditions": [],
+  "deadline": null,
+  "deadline_evidence": null
+ }
+}

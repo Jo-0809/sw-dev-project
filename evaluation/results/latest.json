@@ -1,13 +1,13 @@
 {
- "at": "2026-11-21 16:18:59",
- "mode": "auto",
- "labels_status": "팀 검토 완료 (2026-11-21)",
+ "at": "2026-11-29 16:51:51",
+ "mode": "replay",
+ "labels_status": "팀 검토 완료 (2026-11-21), 조건 나누기 규칙 다시 적용 (2026-11-29)",
  "results": [
   {
    "summary": {
     "method": "rule",
     "name": "규칙 기반 (기준선)",
-    "mode": "auto",
+    "mode": "replay",
     "model": "-",
     "how": [
      "rule"
@@ -19,7 +19,7 @@
     "unavailable": 0,
     "recruit_acc": 100.0,
     "deadline_acc": 40.0,
-    "cond_recall": 28.0,
+    "cond_recall": 24.1,
     "cond_precision": 100.0,
     "evidence_pass": 85.7,
     "fabricated": 1,
@@ -46,7 +46,7 @@
      "deadline": "2026-10-06",
      "deadline_label": "2026-10-26",
      "deadline_ok": false,
-     "label_conds": 7,
+     "label_conds": 8,
      "pred_conds": 1,
      "matched": 1,
      "pred_matched": 1,
@@ -245,7 +245,7 @@
      "deadline": "2026-07-01",
      "deadline_label": "2026-09-30",
      "deadline_ok": false,
-     "label_conds": 5,
+     "label_conds": 7,
      "pred_conds": 2,
      "matched": 2,
      "pred_matched": 2,
@@ -284,7 +284,7 @@
      "deadline": "2026-10-30",
      "deadline_label": "2026-10-30",
      "deadline_ok": true,
-     "label_conds": 4,
+     "label_conds": 5,
      "pred_conds": 1,
      "matched": 1,
      "pred_matched": 1,
@@ -298,6 +298,440 @@
       {
        "item": "학년",
        "value": "2학년 이상",
+       "evidence": "* 전공 불문, 장학금 수혜 시점에 학사 2학년 이상을 마쳐야 하며 대학에 등록되어 있어야 함",
+       "verified": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "summary": {
+    "method": "gemini",
+    "name": "Gemini",
+    "mode": "replay",
+    "model": "gemini-3.6-flash",
+    "how": [
+     "replay"
+    ],
+    "sample_total": 10,
+    "excluded": 2,
+    "scored": 8,
+    "failed": 0,
+    "unavailable": 0,
+    "recruit_acc": 100.0,
+    "deadline_acc": 100.0,
+    "cond_recall": 96.6,
+    "cond_precision": 96.6,
+    "evidence_pass": 100.0,
+    "fabricated": 0,
+    "verdict_acc": 87.5,
+    "mismatch_risky": 0,
+    "mismatch_caution": 0,
+    "mismatch_safe": 1,
+    "check_ratio": 20.0,
+    "latency_avg_ms": 26338,
+    "labels_reviewed": true
+   },
+   "rows": [
+    {
+     "ntt_sn": "8800783",
+     "title": "아산사회복지재단 2027년 의생명과학분야 대학 장학생 선발 안내",
+     "expected_verdict": "지원 불가",
+     "excluded": false,
+     "failed": false,
+     "how": "replay",
+     "model": "gemini-3.6-flash",
+     "latency_ms": 40018,
+     "is_recruitment": true,
+     "recruit_ok": true,
+     "deadline": "2026-10-26",
+     "deadline_label": "2026-10-26",
+     "deadline_ok": true,
+     "label_conds": 8,
+     "pred_conds": 9,
+     "matched": 8,
+     "pred_matched": 8,
+     "verified": 9,
+     "fabricated": 0,
+     "verdict": "확인 필요",
+     "verdict_ok": false,
+     "mismatch": "안전",
+     "status": "추출 완료",
+     "conditions": [
+      {
+       "item": "기타",
+       "value": "의생명과학분야 연구자가 되고자 대학원 진학을 목표로 하는 성적 우수 학생",
+       "evidence": "- 의생명과학분야 연구자가 되고자 대학원 진학을 목표로 하는 성적 우수 학생",
+       "verified": true
+      },
+      {
+       "item": "기타",
+       "value": "성적평점 3.7/4.5 이상, 4.3 만점 기준 3.54 이상",
+       "evidence": "(성적평점 3.7/4.5 이상, 4.3 만점 기준 3.54 이상)",
+       "verified": true
+      },
+      {
+       "item": "기타",
+       "value": "경제적인 사유로 학업 또는 대학원 진학에 어려움이 있는 학생",
+       "evidence": "- 경제적인 사유로 학업 또는 대학원 진학에 어려움이 있는 학생",
+       "verified": true
+      },
+      {
+       "item": "소속 대학",
+       "value": "재단이 선정한 대학",
+       "evidence": "- 재단이 선정한 대학의 의생명과학분야 관련 학과에 재학 중이며,\n2027년 신규학기에 2, 3, 4학년으로 진학 예정인 학생",
+       "verified": true
+      },
+      {
+       "item": "학과",
+       "value": "의생명과학분야 관련 학과",
+       "evidence": "- 재단이 선정한 대학의 의생명과학분야 관련 학과에 재학 중이며,\n2027년 신규학기에 2, 3, 4학년으로 진학 예정인 학생",
+       "verified": true
+      },
+      {
+       "item": "재학 상태",
+       "value": "재학 중",
+       "evidence": "- 재단이 선정한 대학의 의생명과학분야 관련 학과에 재학 중이며,\n2027년 신규학기에 2, 3, 4학년으로 진학 예정인 학생",
+       "verified": true
+      },
+      {
+       "item": "학년",
+       "value": "2027년 신규학기에 2, 3, 4학년으로 진학 예정",
+       "evidence": "- 재단이 선정한 대학의 의생명과학분야 관련 학과에 재학 중이며,\n2027년 신규학기에 2, 3, 4학년으로 진학 예정인 학생",
+       "verified": true
+      },
+      {
+       "item": "기타",
+       "value": "신규 학기에 타 기관(민간재단, 기업체) 장학금 수혜 대상이 아닌 학생",
+       "evidence": "- 신규 학기에 타 기관(민간재단, 기업체) 장학금 수혜 대상이 아닌 학생",
+       "verified": true
+      },
+      {
+       "item": "학과",
+       "value": "뇌과학, 미생물학, 분자생물학, 생명공학(바이오공학), 생명과학, 생물학, 생물공학, 생화학, 시스템생물학, 유전공학, 의공학, 화학생물공학 관련 학과",
+       "evidence": "2) 관련 학과 : 뇌과학, 미생물학, 분자생물학, 생명공학(바이오공학), 생명과학,\n생물학, 생물공학, 생화학, 시스템생물학, 유전공학, 의공학, 화학생물공학 관련 학과",
+       "verified": true
+      }
+     ]
+    },
+    {
+     "ntt_sn": "8748643",
+     "title": "2026학년도 2학기 조우동장학회 장학금 신청 안내",
+     "expected_verdict": "확인 필요",
+     "excluded": false,
+     "failed": false,
+     "how": "replay",
+     "model": "gemini-3.6-flash",
+     "latency_ms": 26586,
+     "is_recruitment": true,
+     "recruit_ok": true,
+     "deadline": "2026-10-19",
+     "deadline_label": "2026-10-19",
+     "deadline_ok": true,
+     "label_conds": 4,
+     "pred_conds": 3,
+     "matched": 3,
+     "pred_matched": 3,
+     "verified": 3,
+     "fabricated": 0,
+     "verdict": "확인 필요",
+     "verdict_ok": true,
+     "mismatch": null,
+     "status": "추출 완료",
+     "conditions": [
+      {
+       "item": "기타",
+       "value": "한국장학재단 소득 7구간 이내 다문화가정의 자녀",
+       "evidence": "1) 저소득층(한국장학재단 소득 7구간 이내) 다문화가정의 자녀",
+       "verified": true
+      },
+      {
+       "item": "기타",
+       "value": "직전학기 10학점 이상 이수",
+       "evidence": "2) 직전학기 10학점 이상 이수하고, 평균평점 2.6 이상(신편입생은 첫학기 제외)",
+       "verified": true
+      },
+      {
+       "item": "기타",
+       "value": "평균평점 2.6 이상(신편입생은 첫학기 제외)",
+       "evidence": "2) 직전학기 10학점 이상 이수하고, 평균평점 2.6 이상(신편입생은 첫학기 제외)",
+       "verified": true
+      }
+     ]
+    },
+    {
+     "ntt_sn": "8744623",
+     "title": "2027년도 대산농촌재단 장학생 선발 안내",
+     "expected_verdict": "확인 필요",
+     "excluded": false,
+     "failed": false,
+     "how": "replay",
+     "model": "gemini-3.6-flash",
+     "latency_ms": 59643,
+     "is_recruitment": true,
+     "recruit_ok": true,
+     "deadline": null,
+     "deadline_label": null,
+     "deadline_ok": true,
+     "label_conds": 5,
+     "pred_conds": 5,
+     "matched": 5,
+     "pred_matched": 5,
+     "verified": 5,
+     "fabricated": 0,
+     "verdict": "확인 필요",
+     "verdict_ok": true,
+     "mismatch": null,
+     "status": "추출 완료",
+     "conditions": [
+      {
+       "item": "기타",
+       "value": "졸업 후 농업계에 종사하며 농업리더(영농, 농업연구, 유통 등 농업 관련 분야 진출)로 성장하겠다는 투철한 의지와 실천 계획을 세운 학생",
+       "evidence": "- 졸업 후 농업계에 종사하며 농업리더(영농, 농업연구, 유통 등 농업 관련 분야 진출)로 성장하겠다는 투철한 의지와 실천 계획을 세운 학생",
+       "verified": true
+      },
+      {
+       "item": "소속 대학",
+       "value": "국내 4년제 대학",
+       "evidence": "- 국내 4년제 대학 2학년 2학기 이상 재학생",
+       "verified": true
+      },
+      {
+       "item": "학년",
+       "value": "2학년 2학기 이상",
+       "evidence": "- 국내 4년제 대학 2학년 2학기 이상 재학생",
+       "verified": true
+      },
+      {
+       "item": "재학 상태",
+       "value": "재학생",
+       "evidence": "- 국내 4년제 대학 2학년 2학기 이상 재학생",
+       "verified": true
+      },
+      {
+       "item": "기타",
+       "value": "직전 학기까지 누계 평균 평점 3.5 이상(4.5 만점 기준)",
+       "evidence": "- 직전 학기까지 누계 평균 평점 3.5 이상(4.5 만점 기준)인 학생",
+       "verified": true
+      }
+     ]
+    },
+    {
+     "ntt_sn": "8707902",
+     "title": "구)경남과기대 2026학년도 2학기 성적포기 및 동일교과목 성적취소 신청안내",
+     "expected_verdict": "모집 공고 아님",
+     "excluded": false,
+     "failed": false,
+     "how": "replay",
+     "model": "gemini-3.6-flash",
+     "latency_ms": 54547,
+     "is_recruitment": false,
+     "recruit_ok": true,
+     "deadline": null,
+     "deadline_label": null,
+     "deadline_ok": null,
+     "label_conds": 0,
+     "pred_conds": 0,
+     "matched": 0,
+     "pred_matched": 0,
+     "verified": 0,
+     "fabricated": 0,
+     "verdict": "모집 공고 아님",
+     "verdict_ok": true,
+     "mismatch": null,
+     "status": "모집 공고 아님",
+     "conditions": []
+    },
+    {
+     "ntt_sn": "8610403",
+     "title": "2026학년도 2학기 학부생 수강신청확인원 제출 안내(구.과기대 포함)",
+     "expected_verdict": "모집 공고 아님",
+     "excluded": false,
+     "failed": false,
+     "how": "replay",
+     "model": "gemini-3.6-flash",
+     "latency_ms": 8748,
+     "is_recruitment": false,
+     "recruit_ok": true,
+     "deadline": null,
+     "deadline_label": null,
+     "deadline_ok": null,
+     "label_conds": 0,
+     "pred_conds": 0,
+     "matched": 0,
+     "pred_matched": 0,
+     "verified": 0,
+     "fabricated": 0,
+     "verdict": "모집 공고 아님",
+     "verdict_ok": true,
+     "mismatch": null,
+     "status": "모집 공고 아님",
+     "conditions": []
+    },
+    {
+     "ntt_sn": "8540681",
+     "title": "2026학년도 2학기 2차 폐강강좌 및 학부생 3차 수강정정 안내(구.과기대 포함)",
+     "expected_verdict": "모집 공고 아님",
+     "excluded": false,
+     "failed": false,
+     "how": "replay",
+     "model": "gemini-3.6-flash",
+     "latency_ms": 2894,
+     "is_recruitment": false,
+     "recruit_ok": true,
+     "deadline": null,
+     "deadline_label": null,
+     "deadline_ok": null,
+     "label_conds": 0,
+     "pred_conds": 0,
+     "matched": 0,
+     "pred_matched": 0,
+     "verified": 0,
+     "fabricated": 0,
+     "verdict": "모집 공고 아님",
+     "verdict_ok": true,
+     "mismatch": null,
+     "status": "모집 공고 아님",
+     "conditions": []
+    },
+    {
+     "ntt_sn": "8829161",
+     "title": "글로벌인재포럼 2026 개최 안내",
+     "expected_verdict": "확인 필요",
+     "excluded": true,
+     "reason": "본문이 이미지 한 장 (텍스트 없음) → 수집 단계에서 확인 필요, 추출 채점 제외",
+     "status": "확인 필요"
+    },
+    {
+     "ntt_sn": "8827542",
+     "title": "제16회 광주비엔날레 관람 및 할인 입장권 안내",
+     "expected_verdict": "확인 필요",
+     "excluded": true,
+     "reason": "본문이 이미지 한 장 (텍스트 없음) → 수집 단계에서 확인 필요, 추출 채점 제외",
+     "status": "확인 필요"
+    },
+    {
+     "ntt_sn": "8640162",
+     "title": "2026학년도 2학기 고졸 후학습자 장학사업(희망사다리 Ⅱ유형) 신규장학생 신청기간 연장 안내(~9/30, 18:00)",
+     "expected_verdict": "확인 필요",
+     "excluded": false,
+     "failed": false,
+     "how": "replay",
+     "model": "gemini-3.6-flash",
+     "latency_ms": 9691,
+     "is_recruitment": true,
+     "recruit_ok": true,
+     "deadline": "2026-09-30",
+     "deadline_label": "2026-09-30",
+     "deadline_ok": true,
+     "label_conds": 7,
+     "pred_conds": 7,
+     "matched": 7,
+     "pred_matched": 7,
+     "verified": 7,
+     "fabricated": 0,
+     "verdict": "확인 필요",
+     "verdict_ok": true,
+     "mismatch": null,
+     "status": "추출 완료",
+     "conditions": [
+      {
+       "item": "기타",
+       "value": "대한민국 국적자",
+       "evidence": "나. 신청대상: 대한민국 국적자로 학부 재학생 중 재직요건 및 성적기준 충족자",
+       "verified": true
+      },
+      {
+       "item": "재학 상태",
+       "value": "학부 재학생",
+       "evidence": "나. 신청대상: 대한민국 국적자로 학부 재학생 중 재직요건 및 성적기준 충족자",
+       "verified": true
+      },
+      {
+       "item": "기타",
+       "value": "고등학교 졸업자",
+       "evidence": "- 재직요건: 고등학교 졸업자로서 심사일 기준 재직기간이 2년 이상(단, 현재 중소·중견기업 재직자는 1년 이상)이며 심사일(2026.07.01.)기준 장학생 선발 대상 기업에 재직 중인 자",
+       "verified": true
+      },
+      {
+       "item": "기타",
+       "value": "심사일 기준 재직기간이 2년 이상(단, 현재 중소·중견기업 재직자는 1년 이상)",
+       "evidence": "- 재직요건: 고등학교 졸업자로서 심사일 기준 재직기간이 2년 이상(단, 현재 중소·중견기업 재직자는 1년 이상)이며 심사일(2026.07.01.)기준 장학생 선발 대상 기업에 재직 중인 자",
+       "verified": true
+      },
+      {
+       "item": "기타",
+       "value": "심사일(2026.07.01.)기준 장학생 선발 대상 기업에 재직 중인 자",
+       "evidence": "- 재직요건: 고등학교 졸업자로서 심사일 기준 재직기간이 2년 이상(단, 현재 중소·중견기업 재직자는 1년 이상)이며 심사일(2026.07.01.)기준 장학생 선발 대상 기업에 재직 중인 자",
+       "verified": true
+      },
+      {
+       "item": "기타",
+       "value": "직전학기 백분위 점수 70점 이상",
+       "evidence": "- 성적기준: 직전학기 백분위 점수 70점 이상, 이수학점 10학점 이상(단, 신·편입생 및 재입학생은 성적요건 없음)",
+       "verified": true
+      },
+      {
+       "item": "기타",
+       "value": "이수학점 10학점 이상",
+       "evidence": "- 성적기준: 직전학기 백분위 점수 70점 이상, 이수학점 10학점 이상(단, 신·편입생 및 재입학생은 성적요건 없음)",
+       "verified": true
+      }
+     ]
+    },
+    {
+     "ntt_sn": "8615327",
+     "title": "2027 독일 정부초청(DAAD) 섬머코스 장학생 선발 안내(~10/30)",
+     "expected_verdict": "확인 필요",
+     "excluded": false,
+     "failed": false,
+     "how": "replay",
+     "model": "gemini-3.6-flash",
+     "latency_ms": 8573,
+     "is_recruitment": true,
+     "recruit_ok": true,
+     "deadline": "2026-10-30",
+     "deadline_label": "2026-10-30",
+     "deadline_ok": true,
+     "label_conds": 5,
+     "pred_conds": 5,
+     "matched": 5,
+     "pred_matched": 5,
+     "verified": 5,
+     "fabricated": 0,
+     "verdict": "확인 필요",
+     "verdict_ok": true,
+     "mismatch": null,
+     "status": "추출 완료",
+     "conditions": [
+      {
+       "item": "기타",
+       "value": "b1 이상의 독일어 실력",
+       "evidence": "가. 지원자격 : b1 이상의 독일어 실력을 보유한 학사 및 석사과정 학생",
+       "verified": true
+      },
+      {
+       "item": "재학 상태",
+       "value": "학사 및 석사과정 학생",
+       "evidence": "가. 지원자격 : b1 이상의 독일어 실력을 보유한 학사 및 석사과정 학생",
+       "verified": true
+      },
+      {
+       "item": "학과",
+       "value": "전공 무관",
+       "evidence": "* 전공 불문, 장학금 수혜 시점에 학사 2학년 이상을 마쳐야 하며 대학에 등록되어 있어야 함",
+       "verified": true
+      },
+      {
+       "item": "학년",
+       "value": "장학금 수혜 시점에 학사 2학년 이상을 마쳐야 함",
+       "evidence": "* 전공 불문, 장학금 수혜 시점에 학사 2학년 이상을 마쳐야 하며 대학에 등록되어 있어야 함",
+       "verified": true
+      },
+      {
+       "item": "재학 상태",
+       "value": "대학에 등록되어 있어야 함",
        "evidence": "* 전공 불문, 장학금 수혜 시점에 학사 2학년 이상을 마쳐야 하며 대학에 등록되어 있어야 함",
        "verified": true
       }
