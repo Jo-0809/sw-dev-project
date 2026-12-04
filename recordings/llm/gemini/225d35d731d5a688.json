@@ -1,0 +1,14 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "prompt_version": "v4",
+ "recorded_at": "2026-12-04 18:48:46",
+ "latency_ms": 24567,
+ "title": "[여수시] 2026여수세계섬박람회 홍보시설물(d-day 전광판) 수요조사",
+ "response": {
+  "is_recruitment": false,
+  "conditions": [],
+  "deadline": "2026-12-10",
+  "deadline_evidence": "3. 제출기간: 2026. 12. 10.(목)까지"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "prompt_version": "v4",
+ "recorded_at": "2026-12-04 16:12:26",
+ "latency_ms": 3556,
+ "title": "[나주시] 고향사랑기부 네이버페이 포인트 20,000원 추가 지급(선착순 333명) 이벤트",
+ "response": {
+  "is_recruitment": true,
+  "conditions": [
+   {
+    "item": "기타",
+    "value": "기간 내 아래 링크를 통해 나주시 답례품을 선택하여 나주시에 10만원 이상 기부한 자",
+    "evidence": "- 참여 대상: 기간 내 아래 링크를 통해 나주시 답례품을 선택하여 나주시에 10만원 이상 기부한 자"
+   }
+  ],
+  "deadline": null,
+  "deadline_evidence": null
+ }
+}

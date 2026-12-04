@@ -1,0 +1,14 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "prompt_version": "v4",
+ "recorded_at": "2026-12-04 18:47:01",
+ "latency_ms": 24359,
+ "title": "삼성드림클래스 2027년 대학생멘토 선발 공고",
+ "response": {
+  "is_recruitment": true,
+  "conditions": [],
+  "deadline": null,
+  "deadline_evidence": null
+ }
+}

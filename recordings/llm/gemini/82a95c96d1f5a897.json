@@ -1,0 +1,14 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "prompt_version": "v4",
+ "recorded_at": "2026-12-04 18:49:09",
+ "latency_ms": 9014,
+ "title": "[과학기술정보통신부] Agentic AI Connect 2026",
+ "response": {
+  "is_recruitment": true,
+  "conditions": [],
+  "deadline": null,
+  "deadline_evidence": null
+ }
+}

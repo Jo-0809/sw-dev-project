@@ -1,0 +1,25 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "prompt_version": "v4",
+ "recorded_at": "2026-12-04 18:47:26",
+ "latency_ms": 24828,
+ "title": "미래 건설교통신기술인 장학사업 신청 안내",
+ "response": {
+  "is_recruitment": true,
+  "conditions": [
+   {
+    "item": "학과",
+    "value": "건설·교통 관련 학과",
+    "evidence": "다. 신청자격: 건설·교통 관련 학과 학부 재학생"
+   },
+   {
+    "item": "재학 상태",
+    "value": "학부 재학생",
+    "evidence": "다. 신청자격: 건설·교통 관련 학과 학부 재학생"
+   }
+  ],
+  "deadline": "2026-11-18 24:00",
+  "deadline_evidence": "라. 신청기간: 2026. 11. 5.(목) ~ 11. 18.(수) 24:00"
+ }
+}

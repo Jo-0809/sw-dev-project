@@ -1,0 +1,25 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "prompt_version": "v4",
+ "recorded_at": "2026-12-04 18:49:27",
+ "latency_ms": 6208,
+ "title": "2027년 겨울방학 대학생 대상 진로탐색 및 환경 측정분석 과정 교육생 모집",
+ "response": {
+  "is_recruitment": true,
+  "conditions": [
+   {
+    "item": "학과",
+    "value": "환경 관련 전공",
+    "evidence": "2. 신청대상 : 환경 관련 전공 대학(원)생 및 1년 이내 졸업자"
+   },
+   {
+    "item": "재학 상태",
+    "value": "대학(원)생 및 1년 이내 졸업자",
+    "evidence": "2. 신청대상 : 환경 관련 전공 대학(원)생 및 1년 이내 졸업자"
+   }
+  ],
+  "deadline": null,
+  "deadline_evidence": null
+ }
+}

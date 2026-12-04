@@ -1,0 +1,14 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "prompt_version": "v4",
+ "recorded_at": "2026-12-04 16:12:29",
+ "latency_ms": 3310,
+ "title": "2026학년도 2학기 1차 폐강강좌 안내 및 2차 수강정정 안내(구.과기대 포함)",
+ "response": {
+  "is_recruitment": false,
+  "conditions": [],
+  "deadline": null,
+  "deadline_evidence": null
+ }
+}

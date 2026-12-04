@@ -1,0 +1,25 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "prompt_version": "v4",
+ "recorded_at": "2026-12-04 18:49:21",
+ "latency_ms": 6857,
+ "title": "[포항공대]  Apple 디벨로퍼 아카데미 6기 일반 전형 모집",
+ "response": {
+  "is_recruitment": true,
+  "conditions": [
+   {
+    "item": "기타",
+    "value": "만 19세 이상",
+    "evidence": "지원 자격 만 19세 이상 누구나 (나이, 전공, 경력 무관)"
+   },
+   {
+    "item": "학과",
+    "value": "전공 무관",
+    "evidence": "지원 자격 만 19세 이상 누구나 (나이, 전공, 경력 무관)"
+   }
+  ],
+  "deadline": "2026-12-09 13:00",
+  "deadline_evidence": "접수 마감 2026년 12월 9일(수) 오후 1시"
+ }
+}

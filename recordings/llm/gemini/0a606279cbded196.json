@@ -1,0 +1,14 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "prompt_version": "v4",
+ "recorded_at": "2026-12-04 18:48:34",
+ "latency_ms": 21448,
+ "title": "한국고등교육재단 인재림 장학생 선발 안내",
+ "response": {
+  "is_recruitment": true,
+  "conditions": [],
+  "deadline": "2026-10-29 15:00",
+  "deadline_evidence": "가. 지원기간: 2026. 10. 8.(목) ~10. 29.(목) 15시까지"
+ }
+}

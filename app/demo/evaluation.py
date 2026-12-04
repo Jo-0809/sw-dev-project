@@ -1,6 +1,7 @@
 """추출 API 비교·채점 (시연·측정 도구. 클래스 다이어그램 밖이다).
 
-표본: 저장된 실제 경상국립대 공지 10건 (recordings/web, 2026-10-11 저장). 정답: evaluation/labels.json (초안).
+표본: 저장된 실제 경상국립대 공지 50건 (10건은 recordings/web 2026-10-11 저장, 40건은 evaluation/pages 2026-12-03 저장).
+정답: evaluation/labels.json.
 비교 대상
   rule       : 규칙 기반 (정규식) — API 없이 항상 돈다. 기준선
   gemini     : Gemini API (녹화가 있으면 재생)
@@ -34,6 +35,8 @@ from . import rule_based
 EVAL_DIR = config.BASE_DIR / "evaluation"
 LABELS = EVAL_DIR / "labels.json"
 RESULTS = EVAL_DIR / "results"
+# 측정에만 쓰는 공지 상세 응답 (2026-12-03 저장 40건). recordings/web 에 두면 시연 재생 수집(10건)에 섞여서 따로 둔다.
+PAGES = EVAL_DIR / "pages"
 METHODS = {"rule": "규칙 기반 (기준선)", "gemini": "Gemini", "anthropic": "Anthropic (Claude)"}
 # 중간발표 05 품질 시나리오 #1 응답척도 (표본 100건 기준)
 TARGETS = {"cond_recall": "90% 이상", "deadline_acc": "95% 이상", "fabricated": "0건", "check_ratio": "10% 이하"}
@@ -51,8 +54,11 @@ def eval_notices():
     out = []
     for lab in load_labels()["notices"]:
         url = f"https://www.gnu.ac.kr/{lab['site']}/na/ntt/selectNttInfo.do?nttSn={lab['ntt_sn']}"
+        path = web._record_path(url)
+        if not path.exists():
+            path = PAGES / path.name
         try:
-            html = json.loads(web._record_path(url).read_text(encoding="utf-8"))["text"]
+            html = json.loads(path.read_text(encoding="utf-8"))["text"]
             p = parser.parse_detail(html, url, lab["ntt_sn"])
         except (OSError, ValueError, KeyError):
             p = None

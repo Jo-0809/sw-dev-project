@@ -1,0 +1,14 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "prompt_version": "v4",
+ "recorded_at": "2026-12-04 18:49:31",
+ "latency_ms": 4135,
+ "title": "[해양수산부] 국립 부산해사고등학교 개방형 교장 공개모집 안내",
+ "response": {
+  "is_recruitment": true,
+  "conditions": [],
+  "deadline": "2026-12-11",
+  "deadline_evidence": "1. 응시원서 접수기간: '26. 12. 8.(화) ~ '26. 12. 11.(금)"
+ }
+}

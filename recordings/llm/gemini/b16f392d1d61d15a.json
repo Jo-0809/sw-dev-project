@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "prompt_version": "v4",
+ "recorded_at": "2026-12-04 16:11:32",
+ "latency_ms": 5718,
+ "title": "2026년도 하반기 강화군 대학생 등록금 지원사업 안내",
+ "response": {
+  "is_recruitment": true,
+  "conditions": [
+   {
+    "item": "기타",
+    "value": "강화군 출신",
+    "evidence": "나. 지원대상: 강화군 출신 대학생(소득분위 1~8구간)"
+   },
+   {
+    "item": "재학 상태",
+    "value": "대학생",
+    "evidence": "나. 지원대상: 강화군 출신 대학생(소득분위 1~8구간)"
+   },
+   {
+    "item": "기타",
+    "value": "소득분위 1~8구간",
+    "evidence": "나. 지원대상: 강화군 출신 대학생(소득분위 1~8구간)"
+   }
+  ],
+  "deadline": "2026-11-09 18:00",
+  "deadline_evidence": "가. 접수기간: 2026. 10. 26.(월) ~ 11. 9.(월) 18:00"
+ }
+}
