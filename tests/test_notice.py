@@ -35,6 +35,16 @@ def test_engine_v2_rules():
     assert engine._match_item("학과", "의생명과학분야 관련 학과", p)[0] == engine.CHECK  # 넓은 표현 → 확인 필요
 
 
+def test_grade_next_term_reads_evidence():
+    """값에 '3학년 1학기'만 남아도 근거 문장에 '등록 예정'이 있으면 다음 학기 조건이라 지원 불가로 숨기지 않는다 (50건 측정 위험 1건)."""
+    p = dict(PROFILE)  # 2학년
+    ev = "1) 2027년도 1학기 기준, 3학년 1학기에 등록 예정인 자"
+    assert engine._match_item("학년", "3학년 1학기", p)[0] == engine.NO  # 근거 없이 값만이면 지금 학년과 비교
+    assert engine._match_item("학년", "3학년 1학기", p, ev)[0] == engine.CHECK
+    assert engine._match_item("학년", "3학년 1학기 등록 예정", p)[0] == engine.CHECK
+    assert engine._match_item("학년", "4학년", p, "4학년 재학생")[0] == engine.NO  # 근거에 예정이 없으면 그대로
+
+
 def test_dept_rules_feedback_table():
     p = dict(PROFILE)
 
