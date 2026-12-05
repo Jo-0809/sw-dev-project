@@ -1,4 +1,4 @@
-"""<<entity>> 계정 — 아이디와 비밀번호 해시(PBKDF2). 회원가입 화면은 범위 밖이다."""
+"""<<entity>> 계정 — 아이디와 비밀번호 해시(PBKDF2). 회원가입(메일 인증 없음)은 v5 이후 추가 (DEMO.md 8장)."""
 
 import hashlib
 import secrets
@@ -58,6 +58,11 @@ def remove(login_id):
         for t in ("login_session", "profile", "subscription", "view_log", "notify_channel", "notify_log"):
             c.execute(f"DELETE FROM {t} WHERE account_id=?", (row["id"],))
         c.execute("DELETE FROM account WHERE id=?", (row["id"],))
+
+
+def exists(login_id):  # 설계 외: 회원가입 때 아이디 중복 확인
+    with connect() as c:
+        return c.execute("SELECT 1 FROM account WHERE login_id=?", (login_id,)).fetchone() is not None
 
 
 def match(login_id, pw):  # 대조한다(아이디, 비밀번호) : 일치 여부

@@ -13,6 +13,9 @@ h1 { font-size: 24px; margin: 0 0 6px; }
 h2 { font-size: 17px; margin: 0 0 12px; }
 .sub { color: var(--sub); font-size: 13px; }
 .hint { color: var(--sub); font-size: 13px; }
+.test-addr { margin-top: 10px; }
+.test-addr summary { cursor: pointer; width: max-content; }
+.test-addr .btn { margin: 8px 6px 0 0; }
 .req { color: #b42318; }
 
 .topbar { display: flex; align-items: center; gap: 28px; padding: 0 32px; height: 60px; background: #fff;
@@ -58,6 +61,10 @@ legend { font-weight: 600; font-size: 14px; padding: 0 4px; }
 .three li { padding: 12px 0; border-top: 1px solid var(--line); color: var(--sub); }
 .three b { display: inline-block; width: 56px; color: var(--ink); }
 .login-card { padding: 28px; }
+.tabs { display: flex; gap: 4px; background: var(--bg); padding: 4px; border-radius: 9px; margin-bottom: 18px; }
+.tabs a { flex: 1; text-align: center; padding: 8px 0; border-radius: 7px; color: var(--sub); text-decoration: none; font-weight: 700; }
+.tabs a.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.login-card label .sub { display: block; margin-top: 4px; }
 
 /* 프로필 */
 .form-card { max-width: 720px; }
@@ -147,7 +154,7 @@ q.ev { display: block; margin-top: 4px; }
   display: inline-block; animation: sp 0.8s linear infinite; margin-right: 6px; vertical-align: -2px; }
 .banner .spin { border-color: #c9ced6; border-top-color: var(--ink); }
 @keyframes sp { to { transform: rotate(360deg); } }
-.demo-foot { text-align: center; color: var(--sub); font-size: 12px; padding: 14px; border-top: 1px solid var(--line); background: #fff; }
+.site-foot { text-align: center; color: var(--sub); font-size: 12px; padding: 14px; border-top: 1px solid var(--line); background: #fff; }
 
 @media (max-width: 860px) {
   .login-wrap, .two-col, .detail, .row2 { grid-template-columns: 1fr; }

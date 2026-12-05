@@ -1,8 +1,7 @@
 {# 시연 패널 (app/demo/demo_routes.py 가 알림 설정 화면 아래쪽에 넣는다). 운영(DEMO_MODE=0)에서는 없다. #}
 <section class="card demo-panel">
-  <h2>알림 발송 <span class="sub">(시연 패널)</span></h2>
-  <p>{% if next_run %}알림 스케줄러가 {{ interval }}분마다 채널이 있는 계정에 보내요. 다음 자동 발송 {{ next_run }}.
-    {% else %}자동 알림이 꺼져 있어요 (SCHEDULER_ENABLED=0). '지금 알림 보내기'로 보내요.{% endif %}
+  <h2>알림 발송</h2>
+  <p>{% if next_run %}{{ interval }}분마다 마감 임박 공고를 확인해 보내요. 다음 발송 {{ next_run }}.{% else %}마감 임박 공고를 지금 확인해 보내요.{% endif %}
     {% if last_run.at %} 마지막 발송 {{ last_run.at }}.{% endif %}</p>
   {% if next_run %}<p class="hint">자동 수집·자동 알림이 켜져 있어요. 발표 중에 끼어들지 않게 하려면 <code>.env</code>에 <code>SCHEDULER_ENABLED=0</code>을 넣고 다시 실행하세요 (시연은 버튼만으로 돼요).</p>{% endif %}
   <div class="actions left">

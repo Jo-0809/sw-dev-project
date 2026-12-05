@@ -27,7 +27,7 @@ from .hci import (
     unread_view,
 )
 from .pd.collect.collect_scheduler import scheduler
-from .pd.external import llm_client, web
+from .pd.external import llm_client
 from .pd.notify.notify_scheduler import notify_scheduler
 from .pd.source import presets
 from .pd.user import account
@@ -68,16 +68,6 @@ def _status_footer():
     )
 
 
-def _fetch_banner(request, account_id):
-    return common.fragment(
-        "fetch_banner.html",
-        request,
-        fetch_mode=config.FETCH_MODE,
-        record_info=web.record_info(),
-        demo_mode=config.DEMO_MODE,
-    )
-
-
 app = FastAPI(title="놓칠뻔", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=common.STATIC_DIR), name="static")
 for view in (
@@ -93,7 +83,6 @@ for view in (
 ):
     app.include_router(view.router)
 common.register_footer(_status_footer)
-common.register_panel("source_view", "top", _fetch_banner)
 if config.DEMO_MODE:
     from .demo import demo_routes
 
