@@ -14,8 +14,7 @@
         <div>
           {% if s.id in new_ids %}<span class="tag new">새로 추가</span>{% endif %}
           <b>{{ s.name }}</b>
-          <div class="sub">{{ s.list_url or s.site_url }}{% if s.mi %} · mi {{ s.mi }} · bbsId {{ s.bbs_id }}{% endif %}
-            · {{ 'RSS' if s.rss else '목록 HTML' }}</div>
+          <div class="sub">{{ s.list_url or s.site_url }}</div>
         </div>
         <form method="post" action="/sources/release"><input type="hidden" name="source_id" value="{{ s.id }}">
           <button class="btn small">해제</button></form>
@@ -29,7 +28,7 @@
       <ul class="src-list pick">
         {% for s in available %}
         <li><label><input type="checkbox" name="source_ids" value="{{ s.id }}">
-          <span>{% if s.kind == 'preset' %}<span class="tag real">실제 게시판</span>{% endif %}<b>{{ s.name }}</b><span class="sub">{{ s.site_url }} · mi {{ s.mi }} · bbsId {{ s.bbs_id }}</span></span></label></li>
+          <span>{% if s.kind == 'preset' %}<span class="tag real">실제 게시판</span>{% endif %}<b>{{ s.name }}</b><span class="sub">{{ s.site_url }}</span></span></label></li>
         {% else %}
         <li class="empty">모든 출처를 등록했어요.</li>
         {% endfor %}

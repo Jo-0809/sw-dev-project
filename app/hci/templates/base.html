@@ -26,9 +26,8 @@
 {% block content %}{% endblock %}
 </main>
 {% block toast %}{% endblock %}
-<footer class="demo-foot">
-  SPRINT 1~3 데모{% for f in footer_items %} · {{ f }}{% endfor %}
-  · 오늘 {{ today.isoformat() }}{{ ' (시연 날짜 고정)' if demo_today }}
+<footer class="site-foot" title="{% for f in footer_items %}{{ f|striptags }} · {% endfor %}오늘 {{ today.isoformat() }}{{ ' (날짜 고정)' if demo_today }}">
+  놓칠뻔 · 경상국립대학교 공지 지원 자격 알림 · © 2026 이김조
 </footer>
 <script>
 document.querySelectorAll('.toast').forEach(t => setTimeout(() => t.classList.add('hide'), 6000));

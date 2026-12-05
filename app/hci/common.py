@@ -86,9 +86,7 @@ def render(request, name, account_id=None, **ctx):
         account_id=account_id,
         today=config.today(),
         demo_today=bool(config._demo_today),
-        demo_mode=config.DEMO_MODE,
         no_account=not login_ctl.has_accounts(),
-        demo_id=config.DEMO_ID if config.DEMO_MODE else None,
         nav_extra=list(_nav),
         footer_items=[Markup(f()) for f in _footer],
     )

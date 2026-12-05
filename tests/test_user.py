@@ -19,7 +19,8 @@ def test_demo_account_changed(server, tmp_path, monkeypatch):
     assert account.match("demo", "demo1234") is None  # 예전 시연 계정은 더 이상 로그인 안 됨
     assert account.match("demo-t", "Tq7-demo-pw")
     page = requests.get(BASE + "/login")
-    assert page.status_code == 200 and "demo-t" in page.text and "demo1234" not in page.text
+    # 로그인 화면은 실제 서비스처럼 시연 계정 안내를 보여 주지 않는다 (아이디·비밀번호는 data/demo_account.txt)
+    assert page.status_code == 200 and "demo-t" not in page.text and "demo1234" not in page.text
     monkeypatch.setattr(config, "DEMO_PASSWORD", "")
     monkeypatch.setattr(config, "DB_PATH", Path(tmp_path / "x.db"))
     _, p1 = config.demo_credentials()

@@ -1,4 +1,4 @@
 {# 시연 패널: 모의 디스코드 주소 넣기 (알림 설정 입력 칸 아래) #}
-<p class="hint">시연 모드: 디스코드 서버가 없으면 모의 디스코드 주소를 쓰세요.
+<details class="hint test-addr"><summary>테스트용 주소</summary>
   <button type="button" class="btn small" onclick="document.getElementById('addr').value='{{ base }}/mock/discord/demo'">모의 디스코드 주소 넣기</button>
-  <button type="button" class="btn small ghost" onclick="document.getElementById('addr').value='{{ base }}/mock/discord/fail'">발송 실패 주소 넣기</button></p>
+  <button type="button" class="btn small ghost" onclick="document.getElementById('addr').value='{{ base }}/mock/discord/fail'">발송 실패 주소 넣기</button></details>
