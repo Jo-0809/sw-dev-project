@@ -1,0 +1,20 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "prompt_version": "v4",
+ "recorded_at": "2026-12-04 18:49:26",
+ "latency_ms": 6855,
+ "title": "2026학년도 동계방학 대학생 자원봉사자 모집 안내",
+ "response": {
+  "is_recruitment": true,
+  "conditions": [
+   {
+    "item": "재학 상태",
+    "value": "대학생",
+    "evidence": "2026학년도 동계방학 대학생 자원봉사자 모집 안내"
+   }
+  ],
+  "deadline": "2026-11-29 18:00",
+  "deadline_evidence": "1. 신청기간: 2026. 11 .16.(월) 08:30 ~ 2026. 11. 29.(일) 18:00"
+ }
+}

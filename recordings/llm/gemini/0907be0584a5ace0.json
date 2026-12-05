@@ -1,0 +1,14 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "prompt_version": "v4",
+ "recorded_at": "2026-12-04 18:49:40",
+ "latency_ms": 13205,
+ "title": "공결 및 취업자 출석인정 관련 안내",
+ "response": {
+  "is_recruitment": false,
+  "conditions": [],
+  "deadline": null,
+  "deadline_evidence": null
+ }
+}

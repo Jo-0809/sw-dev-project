@@ -1,0 +1,25 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "prompt_version": "v4",
+ "recorded_at": "2026-12-04 16:12:14",
+ "latency_ms": 5379,
+ "title": "[정읍시]2027년 동절기 정읍농악전수회관 정읍농악 전수교육생 모집",
+ "response": {
+  "is_recruitment": true,
+  "conditions": [
+   {
+    "item": "학과",
+    "value": "농악전공자",
+    "evidence": "❍ 교육대상 : 농악전공자, 전국 대학생(동아리), 풍물동호회, 개인 등 6~20명(기수별) ※ 개인별로 신청하는 경우 상황에 따라 기수 변동될 수 있음"
+   },
+   {
+    "item": "기타",
+    "value": "전국 대학생(동아리), 풍물동호회, 개인 등",
+    "evidence": "❍ 교육대상 : 농악전공자, 전국 대학생(동아리), 풍물동호회, 개인 등 6~20명(기수별) ※ 개인별로 신청하는 경우 상황에 따라 기수 변동될 수 있음"
+   }
+  ],
+  "deadline": null,
+  "deadline_evidence": null
+ }
+}

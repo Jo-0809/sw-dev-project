@@ -205,13 +205,17 @@ def _match_dept(value, mine):
     return CHECK, "학과 조건을 해석하지 못함"
 
 
-def _match_item(item, value, prof):
-    """(결과, 내 정보, 이유)"""
+# 다음 학기 학년으로 묻는 말 ('3학년 1학기에 등록 예정인 자'). 지금 학년과 비교하면 지원할 수 있는 학생을 숨긴다.
+_NEXT_TERM = re.compile(r"(진학|진급|등록)\s*예정")
+
+
+def _match_item(item, value, prof, evidence=""):
+    """(결과, 내 정보, 이유). evidence 는 근거 문장 — 값에서 빠진 '등록 예정' 같은 말을 찾는 데만 쓴다."""
     if item == "학년":
         mine = f"{prof['grade']}학년"
         if any(k in value for k in ("무관", "제한 없", "전 학년", "누구나")):
             return OK, mine, None
-        if re.search(r"진학\s*예정|진급\s*예정", value):
+        if _NEXT_TERM.search(value) or _NEXT_TERM.search(evidence or ""):
             return CHECK, mine, "다음 학기 학년 기준 조건 (원문 확인)"
         if re.search(r"수료|마친|마쳐|이수한", value):
             return CHECK, mine, "수혜 시점에 마친 학년 기준 (원문 확인)"
@@ -276,7 +280,7 @@ def _judge_one(prof, n, conditions):
     for c in conditions:
         if not c.get("verified", 1):
             continue  # 근거 대조를 통과한 값만 판정에 쓴다
-        result, mine, reason = _match_item(c["item"], c["value"], prof)
+        result, mine, reason = _match_item(c["item"], c["value"], prof, c.get("evidence"))
         rows.append({**c, "mine": mine, "result": result, "reason": reason})
     if n["status"] == notice.CHECK:
         verdict = "확인 필요"

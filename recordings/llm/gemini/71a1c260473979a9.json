@@ -1,0 +1,14 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "prompt_version": "v4",
+ "recorded_at": "2026-12-04 16:12:09",
+ "latency_ms": 4940,
+ "title": "(재)춘천인재육성장학재단 2026년 하반기 봄내장학생 선발 홍보 요청",
+ "response": {
+  "is_recruitment": true,
+  "conditions": [],
+  "deadline": "2026-10-07",
+  "deadline_evidence": "나. 접수기간: 2026. 9. 28.(월) ~ 10. 7.(수)"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "prompt_version": "v4",
+ "recorded_at": "2026-12-04 16:12:22",
+ "latency_ms": 4491,
+ "title": "[서천군] 고향사랑기부제 네이버페이 증정 이벤트",
+ "response": {
+  "is_recruitment": true,
+  "conditions": [
+   {
+    "item": "기타",
+    "value": "서천군에 10만원 이상 기부",
+    "evidence": "이벤트 기간 서천군에 10만원 이상 기부하고"
+   }
+  ],
+  "deadline": null,
+  "deadline_evidence": null
+ }
+}

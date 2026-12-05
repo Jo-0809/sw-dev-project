@@ -21,7 +21,7 @@ def test_evaluation_rule_baseline():
     from app.demo import evaluation
 
     s = evaluation.run_method("rule")["summary"]
-    assert s["sample_total"] == 10 and s["excluded"] == 2 and s["scored"] == 8
+    assert s["sample_total"] == 50 and s["excluded"] == 2 and s["scored"] == 48
     assert s["verdict_acc"] is not None and s["fabricated"] >= 0
 
 

@@ -1,0 +1,14 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "prompt_version": "v4",
+ "recorded_at": "2026-12-04 16:34:10",
+ "latency_ms": 4735,
+ "title": "2026학년도 2학기 개척학기제 1차 심의 결과 안내",
+ "response": {
+  "is_recruitment": false,
+  "conditions": [],
+  "deadline": null,
+  "deadline_evidence": null
+ }
+}

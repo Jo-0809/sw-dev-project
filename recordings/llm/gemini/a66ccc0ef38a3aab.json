@@ -1,0 +1,30 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "prompt_version": "v4",
+ "recorded_at": "2026-12-04 16:11:26",
+ "latency_ms": 5938,
+ "title": "2026년 주택관리공단 이음-ON 장학생 모집 안내",
+ "response": {
+  "is_recruitment": true,
+  "conditions": [
+   {
+    "item": "소속 대학",
+    "value": "진주 지역 대학생",
+    "evidence": "가. 모집대상: 지역공부방 교육 봉사활동 참여 진주 지역 대학생"
+   },
+   {
+    "item": "기타",
+    "value": "지역공부방 교육 봉사활동 참여",
+    "evidence": "가. 모집대상: 지역공부방 교육 봉사활동 참여 진주 지역 대학생"
+   },
+   {
+    "item": "기타",
+    "value": "2026.1.1. ~ 신청일 기간 중 교육분야 봉사 20시간 이상",
+    "evidence": "라. 신청자격: 2026.1.1. ~ 신청일 기간 중 교육분야 봉사 20시간 이상"
+   }
+  ],
+  "deadline": "2026-11-25 18:00",
+  "deadline_evidence": "마. 신청기간: 2026. 11. 18.(수) ~ 11. 25.(수) 18:00"
+ }
+}

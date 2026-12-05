@@ -1,0 +1,14 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "prompt_version": "v4",
+ "recorded_at": "2026-12-04 16:12:18",
+ "latency_ms": 3660,
+ "title": "[강진군] 2026년 강진-광주고속도로 개통 기념, 강진한우 구매 고객 이벤트(연장)",
+ "response": {
+  "is_recruitment": false,
+  "conditions": [],
+  "deadline": null,
+  "deadline_evidence": null
+ }
+}

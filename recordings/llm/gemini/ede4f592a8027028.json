@@ -1,0 +1,25 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "prompt_version": "v4",
+ "recorded_at": "2026-12-04 16:11:37",
+ "latency_ms": 5546,
+ "title": "2026년 2학기 거창군 지역출신 대학생 등록금 지원사업 안내",
+ "response": {
+  "is_recruitment": true,
+  "conditions": [
+   {
+    "item": "기타",
+    "value": "거창군 지역출신",
+    "evidence": "2026년 2학기 거창군 지역출신 대학생 등록금 지원사업 안내"
+   },
+   {
+    "item": "학년",
+    "value": "최종학년, 최종학년 직전학년",
+    "evidence": "나. 지원대상: 지원요건을 충족하는 최종학년, 최종학년 직전학년 대학생"
+   }
+  ],
+  "deadline": "2026-11-16",
+  "deadline_evidence": "가. 접수기간: 2026. 10. 15.(목) ~ 11. 16.(월)"
+ }
+}
